@@ -1,7 +1,7 @@
 import React from "react";
 import { date, unit } from "./IoTChart";
-import { number, sensorType, measurementOrigin } from './presentation';
-export default function IoTHistory({ rows, pagination, onPage, onOpen }) {
+import { number, measurementOrigin, sensorLabel } from './presentation';
+export default function IoTHistory({ device, rows, pagination, onPage, onOpen }) {
   return (
     <section>
       <h2>Histórico de medições</h2>
@@ -12,7 +12,7 @@ export default function IoTHistory({ rows, pagination, onPage, onOpen }) {
           <table>
             <thead>
               <tr>
-                <th>Dispositivo / sensor</th>
+                <th>Sensor</th>
                 <th>Valor</th>
                 <th>Data e origem</th>
                 <th>Leitura</th>
@@ -21,11 +21,7 @@ export default function IoTHistory({ rows, pagination, onPage, onOpen }) {
             <tbody>
               {rows.map((m) => (
                 <tr key={m.id || m._id}>
-                  <td>
-                    {m.deviceId}
-                    <br />
-                    {m.sensorId} · {sensorType(m.sensorTipo)}
-                  </td>
+                  <td>{sensorLabel(device, m)}</td>
                   <td>
                     {number(m.valor)} {unit(m.unidade)}
                   </td>

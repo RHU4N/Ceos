@@ -1,10 +1,69 @@
 import React, { useState } from "react";
 import { iotApi } from "../../infrastructure/api/iotApi";
-import { formatPairingCode, isPairingCodeComplete, sensorType, unit } from "./presentation";
+import {
+  WOKWI_SIMULATOR_URL,
+  PHYSICAL_DEVICE_GUIDE_URL,
+  formatPairingCode,
+  isPairingCodeComplete,
+  pairingSelection,
+  sensorType,
+  unit,
+} from "./presentation";
 
-// Associação por código temporário: o dispositivo exibe o código e o usuário o confirma aqui.
-// Nenhum token é exibido ou copiado; a credencial vai direto da API para o dispositivo.
+// Associação em uma tela: 1. ligar o dispositivo (simulador ou ESP32), 2. digitar o código,
+// 3. confirmar. Nenhum token é exibido ou copiado; a credencial vai direto da API para o
+// dispositivo. Um equipamento que reiniciou é reconhecido e a reconexão já vem escolhida.
+const SOURCES = [
+  {
+    value: "simulator",
+    title: "Usar o simulador",
+    detail: "Estação meteorológica pronta no Wokwi. Não precisa de equipamento.",
+  },
+  {
+    value: "physical",
+    title: "Tenho um dispositivo",
+    detail: "ESP32 com o programa do CEOS já instalado.",
+  },
+];
+
+function SourceSteps({ source }) {
+  if (source === "simulator")
+    return (
+      <ol className="iot-steps">
+        <li>
+          <a href={WOKWI_SIMULATOR_URL} target="_blank" rel="noopener noreferrer">
+            Abra a estação meteorológica no Wokwi
+          </a>{" "}
+          (abre em outra aba).
+        </li>
+        <li>Clique no botão ▶ verde para iniciar a simulação.</li>
+        <li>
+          Em cerca de 30 segundos aparece <strong>ASSOCIAR ESTE DISPOSITIVO</strong> e um código, na
+          parte de baixo da página. Digite esse código aqui.
+        </li>
+      </ol>
+    );
+  if (source === "physical")
+    return (
+      <>
+        <ol className="iot-steps">
+          <li>Ligue o ESP32 e aguarde cerca de 30 segundos.</li>
+          <li>O código de associação aparece no monitor serial (ou na tela do aparelho).</li>
+          <li>Digite esse código aqui.</li>
+        </ol>
+        <p className="iot-hint">
+          O aparelho precisa estar com o programa do CEOS e com a rede Wi-Fi configurada.{" "}
+          <a href={PHYSICAL_DEVICE_GUIDE_URL} target="_blank" rel="noopener noreferrer">
+            Como preparar um ESP32
+          </a>
+        </p>
+      </>
+    );
+  return null;
+}
+
 export default function IoTPairDevice({ onPaired }) {
+  const [source, setSource] = useState("");
   const [code, setCode] = useState("");
   const [preview, setPreview] = useState(null);
   const [nome, setNome] = useState("");
@@ -18,9 +77,10 @@ export default function IoTPairDevice({ onPaired }) {
     setError("");
     try {
       const r = await iotApi.post("/iot/claims/lookup", { code });
+      const initial = pairingSelection(r.data);
       setPreview(r.data);
-      setNome(r.data.nomeSugerido || "");
-      setTarget("");
+      setTarget(initial.target);
+      setNome(initial.nome);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -52,12 +112,27 @@ export default function IoTPairDevice({ onPaired }) {
     return (
       <form className="iot-panel iot-pair" onSubmit={lookup}>
         <h2>Adicionar dispositivo</h2>
-        <ol>
-          <li>Ligue o dispositivo (ou inicie a simulação no Wokwi).</li>
-          <li>Ele exibirá um código de associação de 8 caracteres.</li>
-          <li>Digite o código abaixo. Ele vale 10 minutos e só pode ser usado uma vez.</li>
-        </ol>
-        <label>
+        <fieldset className="iot-choice">
+          <legend>1. Ligue o dispositivo</legend>
+          {SOURCES.map((option) => (
+            <label key={option.value} className="iot-choice-option">
+              <input
+                type="radio"
+                name="iot-source"
+                value={option.value}
+                checked={source === option.value}
+                onChange={() => setSource(option.value)}
+              />
+              <span>
+                <strong>{option.title}</strong>
+                <small>{option.detail}</small>
+              </span>
+            </label>
+          ))}
+        </fieldset>
+        <SourceSteps source={source} />
+        <p className="iot-step-label">2. Digite o código</p>
+        <label className="iot-code-field">
           Código exibido no dispositivo
           <input
             className="iot-code"
@@ -72,18 +147,30 @@ export default function IoTPairDevice({ onPaired }) {
             required
           />
         </label>
-        <small id="iot-code-help">Letras e números; o hífen é inserido automaticamente.</small>
-        {error && <p role="alert">{error}</p>}
+        <small id="iot-code-help">
+          8 letras e números; o hífen entra sozinho. O código vale 10 minutos; se expirar, o
+          dispositivo mostra outro.
+        </small>
+        {error && <p className="iot-error" role="alert">{error}</p>}
         <button disabled={busy || !isPairingCodeComplete(code)}>
           {busy ? "Verificando…" : "Continuar"}
         </button>
       </form>
     );
 
+  const { recognized } = pairingSelection(preview);
+  const reconnecting = preview.reconnectable?.find((d) => d.deviceId === target);
   return (
     <form className="iot-panel iot-pair" onSubmit={confirm}>
-      <h2>Confirmar dispositivo</h2>
-      <p>Confira se estes dados correspondem ao equipamento que você ligou.</p>
+      <h2>{recognized ? "Dispositivo reconhecido" : "Confirmar dispositivo"}</h2>
+      {recognized ? (
+        <p className="iot-message">
+          Este equipamento já está na sua conta como <strong>“{recognized.nome}”</strong>. Ao
+          confirmar, ele volta a enviar medições e o histórico é mantido.
+        </p>
+      ) : (
+        <p>Confira se estes dados correspondem ao equipamento que você ligou.</p>
+      )}
       <dl className="iot-pair-details">
         <dt>Modelo</dt>
         <dd>{preview.modelo || preview.tipoDispositivo || "Não informado"}</dd>
@@ -91,14 +178,6 @@ export default function IoTPairDevice({ onPaired }) {
           <>
             <dt>Fabricante</dt>
             <dd>{preview.fabricante}</dd>
-          </>
-        )}
-        {preview.hardwareId && (
-          <>
-            <dt>Identificador do hardware</dt>
-            <dd>
-              <code>{preview.hardwareId}</code>
-            </dd>
           </>
         )}
         <dt>Sensores</dt>
@@ -115,15 +194,6 @@ export default function IoTPairDevice({ onPaired }) {
       {preview.reconnectable?.length > 0 && (
         <fieldset>
           <legend>Como associar</legend>
-          <label>
-            <input
-              type="radio"
-              name="iot-target"
-              checked={target === ""}
-              onChange={() => setTarget("")}
-            />{" "}
-            Como um novo dispositivo
-          </label>
           {preview.reconnectable.map((d) => (
             <label key={d.deviceId}>
               <input
@@ -138,20 +208,29 @@ export default function IoTPairDevice({ onPaired }) {
               Reconectar “{d.nome}” (mantém o histórico)
             </label>
           ))}
+          <label>
+            <input
+              type="radio"
+              name="iot-target"
+              checked={target === ""}
+              onChange={() => {
+                setTarget("");
+                setNome(preview.nomeSugerido || "");
+              }}
+            />{" "}
+            Adicionar como um novo dispositivo
+          </label>
         </fieldset>
       )}
       <label>
         Nome do dispositivo
-        <input
-          value={nome}
-          onChange={(e) => setNome(e.target.value)}
-          maxLength="80"
-          required
-        />
+        <input value={nome} onChange={(e) => setNome(e.target.value)} maxLength="80" required />
       </label>
-      {error && <p role="alert">{error}</p>}
+      {error && <p className="iot-error" role="alert">{error}</p>}
       <div className="iot-actions">
-        <button disabled={busy}>{busy ? "Associando…" : "Associar dispositivo"}</button>
+        <button disabled={busy}>
+          {busy ? "Associando…" : reconnecting ? "Reconectar dispositivo" : "Associar dispositivo"}
+        </button>
         <button
           type="button"
           onClick={() => {
