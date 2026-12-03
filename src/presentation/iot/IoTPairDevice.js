@@ -5,6 +5,7 @@ import {
   PHYSICAL_DEVICE_GUIDE_URL,
   formatPairingCode,
   isPairingCodeComplete,
+  pairingSelection,
   sensorType,
   unit,
 } from "./presentation";
@@ -76,10 +77,10 @@ export default function IoTPairDevice({ onPaired }) {
     setError("");
     try {
       const r = await iotApi.post("/iot/claims/lookup", { code });
-      const recognized = r.data.reconnectable?.find((d) => d.deviceId === r.data.recognizedDeviceId);
+      const initial = pairingSelection(r.data);
       setPreview(r.data);
-      setTarget(recognized?.deviceId || "");
-      setNome(recognized?.nome || r.data.nomeSugerido || "");
+      setTarget(initial.target);
+      setNome(initial.nome);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -157,7 +158,7 @@ export default function IoTPairDevice({ onPaired }) {
       </form>
     );
 
-  const recognized = preview.reconnectable?.find((d) => d.deviceId === preview.recognizedDeviceId);
+  const { recognized } = pairingSelection(preview);
   const reconnecting = preview.reconnectable?.find((d) => d.deviceId === target);
   return (
     <form className="iot-panel iot-pair" onSubmit={confirm}>

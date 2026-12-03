@@ -34,3 +34,14 @@ export const isPairingCodeComplete = value => formatPairingCode(value).length ==
 export const WOKWI_SIMULATOR_URL = 'https://wokwi.com/projects/482083225679215617';
 // Guia para quem usa o CEOS (sem detalhes de Azure, filas ou certificados).
 export const PHYSICAL_DEVICE_GUIDE_URL = 'https://github.com/RHU4N/ceos-mensageria/blob/main/docs/GUIA_IOT_USUARIO.md#esp32-f%C3%ADsico';
+// Nome legível do sensor de uma medição (o identificador técnico não é exibido).
+export const sensorLabel = (device, measurement) => {
+  const sensor = device?.sensores?.find((s) => s.sensorId === measurement.sensorId);
+  return sensor ? `${sensor.nome} · ${sensorType(sensor.tipo)}` : sensorType(measurement.sensorTipo);
+};
+// Escolha inicial ao confirmar a associação: um equipamento reconhecido (mesmo hardware, mesma
+// conta) já vem com a reconexão marcada e o nome atual; senão, "novo dispositivo".
+export const pairingSelection = (preview) => {
+  const recognized = preview?.reconnectable?.find((d) => d.deviceId === preview.recognizedDeviceId) || null;
+  return { recognized, target: recognized?.deviceId || '', nome: recognized?.nome || preview?.nomeSugerido || '' };
+};

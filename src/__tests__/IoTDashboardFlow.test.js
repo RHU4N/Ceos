@@ -74,3 +74,31 @@ test("dispositivo sem comunicação recente aparece desconectado, com o que faze
     screen.getByRole("link", { name: "Calcular o ponto de orvalho com estas medições" }).getAttribute("href"),
   ).toBe("/fisica/termologia/ponto-de-orvalho?fonte=iot");
 });
+
+test("histórico mostra o nome do sensor e filtra por uma lista, sem identificadores técnicos", async () => {
+  const row = {
+    id: "m1",
+    deviceId: "ceos-sala",
+    sensorId: "dht22-temperatura",
+    sensorTipo: "temperatura",
+    valor: 24,
+    unidade: "C",
+    timestamp: "2026-12-01T10:00:00Z",
+    metadata: { eventId: "ev1" },
+  };
+  iotApi.get.mockImplementation(async (path) => {
+    if (path === "/iot/devices") return { data: [station] };
+    if (path === "/iot/requests") return { data: { items: [], pagination: { totalPages: 0 } } };
+    if (path.endsWith("/dashboard")) return { data: [] };
+    return { data: [row], pagination: { page: 1, total: 1, totalPages: 1 } };
+  });
+  renderAt("/iot?tab=history");
+  expect(await screen.findByText("Temperatura DHT22 · Temperatura")).toBeTruthy();
+  expect(document.body.textContent).not.toContain("ceos-sala");
+  expect(document.body.textContent).not.toContain("dht22-temperatura");
+  const sensor = screen.getByLabelText("Sensor");
+  expect(sensor.tagName).toBe("SELECT");
+  fireEvent.change(sensor, { target: { value: "dht22-umidade" } });
+  await screen.findByText("Temperatura DHT22 · Temperatura");
+  expect(iotApi.get).toHaveBeenCalledWith("/iot/measurements", expect.objectContaining({ sensorId: "dht22-umidade" }));
+});

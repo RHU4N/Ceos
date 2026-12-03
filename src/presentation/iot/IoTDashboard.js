@@ -454,16 +454,28 @@ export default function IoTDashboard() {
       {tab === "history" && (
         <>
           <form className="iot-filters" onSubmit={(e) => e.preventDefault()}>
+            <label>
+              Sensor
+              <select
+                value={filters.sensorId}
+                onChange={(e) => setFilters({ ...filters, sensorId: e.target.value, sensorTipo: "", page: 1 })}
+              >
+                <option value="">Todos</option>
+                {(device?.sensores || []).map((s) => (
+                  <option key={s.sensorId} value={s.sensorId}>
+                    {s.nome}
+                  </option>
+                ))}
+              </select>
+            </label>
             {[
-              ["sensorId", "Sensor"],
-              ["sensorTipo", "Tipo"],
               ["startDate", "De"],
               ["endDate", "Até"],
             ].map(([key, label]) => (
               <label key={key}>
                 {label}
                 <input
-                  type={key.endsWith("Date") ? "datetime-local" : "text"}
+                  type="datetime-local"
                   value={filters[key]}
                   onChange={(e) =>
                     setFilters({ ...filters, [key]: e.target.value, page: 1 })
@@ -485,6 +497,7 @@ export default function IoTDashboard() {
             </label>
           </form>
           <IoTHistory
+            device={device}
             rows={rows}
             pagination={pagination}
             onPage={(page) => setFilters({ ...filters, page })}
