@@ -1,6 +1,8 @@
 {
-  "short_name": "React App",
-  "name": "Create React App Sample",
+  "short_name": "Céos",
+  "name": "Céos — Calculadora Universal",
+  "description": "Calculadoras de Matemática, Física e Química com explicação passo a passo e monitoramento IoT.",
+  "lang": "pt-BR",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +20,8 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#000000",
+  "theme_color": "#1565c0",
   "background_color": "#ffffff"
 }
