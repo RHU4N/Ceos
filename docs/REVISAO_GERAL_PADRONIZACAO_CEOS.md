@@ -260,6 +260,6 @@ Não foram criados contas, dispositivos nem medições em produção.
 
 - LoginAPICeos: [#30](https://github.com/RHU4N/LoginAPICeos/pull/30), [#31](https://github.com/RHU4N/LoginAPICeos/pull/31)
 - Ceos: [#26](https://github.com/RHU4N/Ceos/pull/26), [#27](https://github.com/RHU4N/Ceos/pull/27),
-  [#28](https://github.com/RHU4N/Ceos/pull/28), [#29](https://github.com/RHU4N/Ceos/pull/29) e o PR desta documentação
+  [#28](https://github.com/RHU4N/Ceos/pull/28), [#29](https://github.com/RHU4N/Ceos/pull/29) e [#30](https://github.com/RHU4N/Ceos/pull/30) (esta documentação)
 - CeosApp: [#11](https://github.com/RHU4N/CeosApp/pull/11), [#12](https://github.com/RHU4N/CeosApp/pull/12)
 - ceos-mensageria: [#24](https://github.com/RHU4N/ceos-mensageria/pull/24)
