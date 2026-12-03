@@ -49,7 +49,11 @@ function isDht22Sensor(sensor) {
 }
 
 function PontoDeOrvalho() {
-  const [activeTab, setActiveTab] = useState('manual');
+  const location = useLocation();
+  // Vindo de Meu IoT (?fonte=iot), abre direto no modo IoT.
+  const [activeTab, setActiveTab] = useState(() =>
+    new URLSearchParams(location.search).get('fonte') === 'iot' ? 'iot' : 'manual'
+  );
   const [temperatura, setTemperatura] = useState('');
   const [umidadeRelativa, setUmidadeRelativa] = useState('');
   const [resultado, setResultado] = useState(null);
@@ -73,7 +77,6 @@ function PontoDeOrvalho() {
   // estado de sessão para não recarregar medições nem resetar o evento escolhido.
   const hasUser = Boolean(user);
   const { loading, setLoading } = useLoading();
-  const location = useLocation();
 
   const stopPolling = useCallback(() => {
     if (pollTimerRef.current) {

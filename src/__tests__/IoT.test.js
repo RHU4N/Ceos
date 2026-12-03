@@ -4,12 +4,10 @@ import {
   fireEvent,
   render,
   screen,
-  waitFor,
 } from "@testing-library/react";
 import { MemoryRouter, Link, Route, Routes } from "react-router-dom";
 import IoTChart from "../presentation/iot/IoTChart";
 import IoTDashboard from "../presentation/iot/IoTDashboard";
-import IoTDeviceSetup from "../presentation/iot/IoTDeviceSetup";
 import {
   IoTNotificationBell,
   IoTNotificationProvider,
@@ -61,28 +59,6 @@ test("charts preserve sensor and unit boundaries, dates, axes, tooltip and empty
   );
   // eslint-disable-next-line testing-library/no-container, testing-library/no-node-access -- linha do gráfico SVG
   expect(container.querySelector("svg path")).toBeTruthy();
-});
-test("device registration sends the edited sensor contract and receives single-use provisioning", async () => {
-  iotApi.post.mockResolvedValue({
-    data: { device: { deviceId: "ceos-test" }, provisioningToken: "one-time" },
-  });
-  const saved = jest.fn();
-  render(<IoTDeviceSetup onSaved={saved} />);
-  fireEvent.change(screen.getByLabelText("Nome"), {
-    target: { value: "My station" },
-  });
-  fireEvent.change(screen.getByLabelText("Sensores (JSON editável)"), {
-    target: {
-      value: JSON.stringify([
-        { sensorId: "light", nome: "Luz", tipo: "luz", unidade: "lux" },
-      ]),
-    },
-  });
-  fireEvent.click(screen.getByText("Cadastrar e gerar pareamento"));
-  await waitFor(() => expect(saved).toHaveBeenCalled());
-  expect(iotApi.post.mock.calls[0][1].sensores).toEqual([
-    { sensorId: "light", nome: "Luz", tipo: "luz", unidade: "lux" },
-  ]);
 });
 test("one global poll survives navigation, announces completion and opens persisted result", async () => {
   jest.useFakeTimers();

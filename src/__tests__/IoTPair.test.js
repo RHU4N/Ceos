@@ -72,7 +72,68 @@ test("reconexão envia o deviceId escolhido para manter o histórico", async () 
   fireEvent.change(screen.getByLabelText("Código exibido no dispositivo"), { target: { value: "K7P4QX9M" } });
   fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
   fireEvent.click(await screen.findByLabelText(/Reconectar “Estação antiga”/));
-  fireEvent.click(screen.getByRole("button", { name: "Associar dispositivo" }));
+  fireEvent.click(screen.getByRole("button", { name: "Reconectar dispositivo" }));
   await waitFor(() => expect(onPaired).toHaveBeenCalled());
   expect(iotApi.post).toHaveBeenLastCalledWith("/iot/claims/confirm", { code: "K7P4-QX9M", nome: "Estação antiga", deviceId: "ceos-old" });
+});
+
+test("escolher o simulador mostra o link direto para o projeto Wokwi pronto", () => {
+  render(<IoTPairDevice onPaired={jest.fn()} />);
+  expect(screen.queryByRole("link", { name: /Wokwi/ })).toBeNull();
+  fireEvent.click(screen.getByLabelText(/Usar o simulador/));
+  const link = screen.getByRole("link", { name: "Abra a estação meteorológica no Wokwi" });
+  expect(link.getAttribute("href")).toBe("https://wokwi.com/projects/482083225679215617");
+  expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+  // O campo do código continua disponível sem passos extras.
+  expect(screen.getByLabelText("Código exibido no dispositivo")).toBeTruthy();
+});
+
+test("escolher dispositivo físico explica o que é preciso, sem termos técnicos", () => {
+  render(<IoTPairDevice onPaired={jest.fn()} />);
+  fireEvent.click(screen.getByLabelText(/Tenho um dispositivo/));
+  expect(screen.getByRole("link", { name: "Como preparar um ESP32" })).toBeTruthy();
+  expect(document.body.textContent).not.toMatch(/token|JWT|Azure|endpoint|JSON/i);
+});
+
+test("equipamento reconhecido já vem com a reconexão escolhida: o usuário só confirma", async () => {
+  const onPaired = jest.fn();
+  iotApi.post
+    .mockResolvedValueOnce({
+      data: {
+        ...preview,
+        recognizedDeviceId: "ceos-sala",
+        reconnectable: [
+          { deviceId: "ceos-sala", nome: "Estação da sala", status: "ACTIVE", recognized: true },
+          { deviceId: "ceos-outra", nome: "Outra estação", status: "REVOKED", recognized: false },
+        ],
+      },
+    })
+    .mockResolvedValueOnce({ data: { device: { deviceId: "ceos-sala" }, reconnected: true } });
+  render(<IoTPairDevice onPaired={onPaired} />);
+  fireEvent.change(screen.getByLabelText("Código exibido no dispositivo"), { target: { value: "K7P4QX9M" } });
+  fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(await screen.findByRole("heading", { name: "Dispositivo reconhecido" })).toBeTruthy();
+  expect(screen.getByLabelText(/Reconectar “Estação da sala”/).checked).toBe(true);
+  expect(screen.getByLabelText("Nome do dispositivo").value).toBe("Estação da sala");
+  // O identificador de hardware não é exibido ao usuário.
+  expect(document.body.textContent).not.toContain(preview.hardwareId);
+  fireEvent.click(screen.getByRole("button", { name: "Reconectar dispositivo" }));
+  await waitFor(() => expect(onPaired).toHaveBeenCalled());
+  expect(iotApi.post).toHaveBeenLastCalledWith("/iot/claims/confirm", {
+    code: "K7P4-QX9M",
+    nome: "Estação da sala",
+    deviceId: "ceos-sala",
+  });
+});
+
+test("sem reconhecimento, a opção padrão continua sendo um novo dispositivo", async () => {
+  iotApi.post.mockResolvedValueOnce({
+    data: { ...preview, recognizedDeviceId: null, reconnectable: [{ deviceId: "ceos-old", nome: "Antiga", status: "REVOKED", recognized: false }] },
+  });
+  render(<IoTPairDevice onPaired={jest.fn()} />);
+  fireEvent.change(screen.getByLabelText("Código exibido no dispositivo"), { target: { value: "K7P4QX9M" } });
+  fireEvent.click(screen.getByRole("button", { name: "Continuar" }));
+  expect(await screen.findByRole("heading", { name: "Confirmar dispositivo" })).toBeTruthy();
+  expect(screen.getByLabelText("Adicionar como um novo dispositivo").checked).toBe(true);
+  expect(screen.getByRole("button", { name: "Associar dispositivo" })).toBeTruthy();
 });

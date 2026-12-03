@@ -3,14 +3,15 @@ import { Link, useSearchParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { iotApi } from "../../infrastructure/api/iotApi";
 import IoTChart, { date, unit } from "./IoTChart";
-import IoTDeviceSetup, { Provisioning } from "./IoTDeviceSetup";
 import IoTPairDevice from "./IoTPairDevice";
 import IoTHistory from "./IoTHistory";
 import IoTNotifications from "./IoTNotifications";
 import "./iot.css";
-import { statuses, deviceStatus, sensorType, requestError, number, connectionStatus } from './presentation';
+import { statuses, deviceStatus, sensorType, requestError, number, connectionStatus, reconnectHint } from './presentation';
 export { statuses } from './presentation';
 const pending = ["QUEUED", "WAITING_FOR_DEVICE", "MEASURING", "PROCESSING"];
+const hasDewPointSensors = (device) =>
+  ["temperatura", "umidade"].every((tipo) => device.sensores.some((s) => s.tipo === tipo));
 export default function IoTDashboard() {
   const { user } = useAuth();
   const [params, setParams] = useSearchParams();
@@ -40,7 +41,7 @@ export default function IoTDashboard() {
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [provision, setProvision] = useState(null);
+  const [loaded, setLoaded] = useState(false);
   const [result, setResult] = useState(null);
   const [editing, setEditing] = useState(false);
   const [editName, setEditName] = useState("");
@@ -49,9 +50,13 @@ export default function IoTDashboard() {
   const idempotencyKey = useRef(null);
   const device = devices.find((d) => d.deviceId === deviceId);
   const loadDevices = useCallback(async () => {
-    const r = await iotApi.get("/iot/devices");
-    setDevices(r.data);
-    setDeviceId((current) => current || r.data[0]?.deviceId || "");
+    try {
+      const r = await iotApi.get("/iot/devices");
+      setDevices(r.data);
+      setDeviceId((current) => current || r.data[0]?.deviceId || "");
+    } finally {
+      setLoaded(true);
+    }
   }, []);
   useEffect(() => {
     if (user) loadDevices().catch((e) => setError(e.message));
@@ -174,14 +179,12 @@ export default function IoTDashboard() {
   }
   async function action(name, id = deviceId) {
     const questions = {
-      rotate: "Gerar novo pareamento e invalidar a credencial atual?",
       revoke: "Desconectar este dispositivo? Ele deixa de enviar medições até ser associado de novo. O histórico é preservado.",
       unlink: "Remover este dispositivo da sua conta? As medições anteriores continuam disponíveis no histórico.",
     };
     if (!window.confirm(questions[name])) return;
     try {
-      const r = await iotApi.post(`/iot/devices/${id}/${name}`, {});
-      if (r.data.provisioningToken) setProvision(r.data);
+      await iotApi.post(`/iot/devices/${id}/${name}`, {});
       if (name === "revoke") setMessage("Dispositivo desconectado. Para reconectar, ligue-o e digite o novo código em Adicionar dispositivo.");
       if (name === "unlink") setMessage("Dispositivo removido. O histórico foi preservado.");
       await refresh();
@@ -238,39 +241,31 @@ export default function IoTDashboard() {
           {message}
         </p>
       )}
-      {provision && (
-        <Provisioning value={provision} onClose={() => setProvision(null)} />
-      )}
       {tab === "add" && (
-        <>
-          <IoTPairDevice
-            onPaired={(value) => {
-              setDeviceId(value.device.deviceId);
-              setMessage(
-                value.reconnected
-                  ? "Dispositivo reconectado. O histórico foi mantido; a conexão é concluída em alguns segundos."
-                  : "Dispositivo associado. Ele concluirá a conexão em alguns segundos.",
-              );
-              loadDevices().catch((e) => setError(e.message));
-              setParams({ tab: "devices" });
-            }}
-          />
-          <details className="iot-panel iot-advanced">
-            <summary>Configuração manual (desenvolvimento)</summary>
-            <p>
-              Use somente para equipamentos sem suporte ao código de associação.
-              Exige copiar um token de pareamento para o firmware.
-            </p>
-            <IoTDeviceSetup
-              onSaved={(value) => {
-                setProvision(value);
-                setDeviceId(value.device.deviceId);
-                loadDevices();
-                setParams({ tab: "devices" });
-              }}
-            />
-          </details>
-        </>
+        <IoTPairDevice
+          onPaired={(value) => {
+            setDeviceId(value.device.deviceId);
+            setMessage(
+              value.reconnected
+                ? "Dispositivo reconectado. O histórico foi mantido; as novas medições aparecem aqui em alguns segundos."
+                : "Dispositivo associado. As medições aparecem aqui em alguns segundos.",
+            );
+            loadDevices().catch((e) => setError(e.message));
+            setParams({ tab: "dashboard" });
+          }}
+        />
+      )}
+      {loaded && !devices.length && !["add", "notifications"].includes(tab) && (
+        <section className="iot-panel iot-empty">
+          <h2>Nenhum dispositivo ainda</h2>
+          <p>
+            Conecte uma estação meteorológica para ver temperatura, umidade e pressão aqui. Não
+            tem equipamento? Use o simulador no navegador; leva cerca de 2 minutos.
+          </p>
+          <button type="button" className="iot-primary" onClick={() => setParams({ tab: "add" })}>
+            Adicionar meu primeiro dispositivo
+          </button>
+        </section>
       )}
       {tab === "devices" && (
         <section>
@@ -288,14 +283,17 @@ export default function IoTDashboard() {
                 <p>
                   {d.modelo || d.tipoDispositivo || deviceStatus(d.status)} · {d.sensores.length} sensores
                 </p>
-                <small>
-                  Identificador: <code>{d.deviceId}</code>
-                </small>
                 <p>Último contato: {date(d.ultimoContato)}</p>
                 {"ultimaMedicao" in d && <p>Última medição: {d.ultimaMedicao ? date(d.ultimaMedicao) : "Nenhuma ainda"}</p>}
-                {d.conexao === "REVOGADO" && (
-                  <p>Para reconectar, ligue o dispositivo e digite o novo código em Adicionar dispositivo.</p>
+                {["REVOGADO", "DESCONECTADO"].includes(d.conexao) && (
+                  <p>{reconnectHint(d.conexao)}</p>
                 )}
+                <details className="iot-technical">
+                  <summary>Detalhes técnicos</summary>
+                  <small>
+                    Identificador: <code>{d.deviceId}</code>
+                  </small>
+                </details>
                 <div className="iot-actions">
                   <button
                     onClick={() => {
@@ -315,15 +313,9 @@ export default function IoTDashboard() {
               </article>
             ))}
           </div>
-          {!devices.length && (
-            <p>
-              Nenhum dispositivo associado. Use “Adicionar dispositivo” e digite
-              o código exibido pelo equipamento.
-            </p>
-          )}
         </section>
       )}
-      {!["devices", "add", "notifications"].includes(tab) && (
+      {devices.length > 1 && !["devices", "add", "notifications"].includes(tab) && (
         <label className="iot-selector">
           Dispositivo
           <select
@@ -348,15 +340,14 @@ export default function IoTDashboard() {
         <>
           <section className="iot-panel">
             <h2>{device.nome}</h2>
-            <p>{device.descricao}</p>
-            <p>
-              Estado: {device.conexao ? connectionStatus(device.conexao) : deviceStatus(device.status)} · Último contato:{" "}
-              {date(device.ultimoContato)}
+            {device.descricao && <p>{device.descricao}</p>}
+            <p className={`iot-badge iot-badge-${(device.conexao || "").toLowerCase()}`}>
+              {device.conexao ? connectionStatus(device.conexao) : deviceStatus(device.status)}
             </p>
-            <p>
-              O último contato indica uma comunicação passada; não garante que o
-              equipamento esteja online.
-            </p>
+            <p>Último contato: {date(device.ultimoContato)}</p>
+            {["REVOGADO", "DESCONECTADO", "AGUARDANDO_PAREAMENTO"].includes(device.conexao) && (
+              <p>{reconnectHint(device.conexao)}</p>
+            )}
             <button
               disabled={
                 busy ||
@@ -384,9 +375,6 @@ export default function IoTDashboard() {
                   }}
                 >
                   Editar
-                </button>
-                <button onClick={() => action("rotate")}>
-                  Rotacionar credencial
                 </button>
                 <button onClick={() => action("revoke")}>Desconectar</button>
                 <button onClick={() => action("unlink")}>Remover</button>
@@ -438,9 +426,7 @@ export default function IoTDashboard() {
                   <p className="iot-value">
                     {m ? `${number(m.valor)} ${unit(m.unidade)}` : "Sem medição"}
                   </p>
-                  <p>
-                    {sensor.sensorId} · {sensorType(sensor.tipo)}
-                  </p>
+                  <p>{sensorType(sensor.tipo)}</p>
                   {m && (
                     <>
                       <time>{date(m.timestamp)}</time>
@@ -456,6 +442,13 @@ export default function IoTDashboard() {
               );
             })}
           </div>
+          {hasDewPointSensors(device) && (
+            <p>
+              <Link to="/fisica/termologia/ponto-de-orvalho?fonte=iot">
+                Calcular o ponto de orvalho com estas medições
+              </Link>
+            </p>
+          )}
         </>
       )}
       {tab === "history" && (
@@ -508,7 +501,6 @@ export default function IoTDashboard() {
           {requests.map((r) => (
             <article className="iot-panel" key={r.requestId}>
               <strong>{statuses[r.status]}</strong>
-              <p>{r.requestId}</p>
               <p>
                 {date(r.createdAt)} · Prazo: {date(r.expiresAt)}
               </p>

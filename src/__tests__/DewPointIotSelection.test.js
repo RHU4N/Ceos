@@ -59,9 +59,9 @@ const rows = [
   row('ev-old', 'dht22-umidade', 'umidade', 40, '%', new Date(now - 60000).toISOString()),
 ];
 
-function tree() {
+function tree(url = '/fisica/termologia/ponto-de-orvalho') {
   return (
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[url]}>
       <LoadingProvider>
         <PontoDeOrvalho />
       </LoadingProvider>
@@ -105,4 +105,17 @@ describe('PontoDeOrvalho IoT: seleção do evento sobrevive à atualização do 
     expect(screen.getByText('24 °C')).toBeInTheDocument();
     expect(screen.getByText('40 %')).toBeInTheDocument();
   });
+});
+
+test('vindo de Meu IoT (?fonte=iot), a calculadora já abre no modo IoT com a medição mais recente', async () => {
+  mockUser = { id: 'user-1', nome: 'Tester' };
+  iotApi.get.mockImplementation(async (path) => {
+    if (path === '/iot/devices') return { data: [device] };
+    if (path === '/iot/measurements') return { data: rows };
+    return { data: [] };
+  });
+  render(tree('/fisica/termologia/ponto-de-orvalho?fonte=iot'));
+  expect(screen.getByRole('tab', { name: 'Modo IoT' }).getAttribute('aria-selected')).toBe('true');
+  const select = await screen.findByLabelText(/Evento de medição/);
+  await waitFor(() => expect(select.value).toBe('ev-new'));
 });

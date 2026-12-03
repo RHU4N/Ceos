@@ -17,9 +17,20 @@ export const unit = value => value === 'C' ? '°C' : value;
 export const date = value => value && Number.isFinite(Date.parse(value)) ? new Date(value).toLocaleString('pt-BR') : 'Sem comunicação';
 const connections = { CONECTADO: 'Conectado', AGUARDANDO_MEDICOES: 'Aguardando medições', DESCONECTADO: 'Desconectado', AGUARDANDO_PAREAMENTO: 'Aguardando o dispositivo concluir a conexão', REVOGADO: 'Desconectado pelo usuário', HISTORICO: 'Somente histórico' };
 export const connectionStatus = value => connections[value] || 'Estado desconhecido';
+// O que fazer em cada estado sem conexão (mesmo texto no Web e no Mobile).
+const hints = {
+  DESCONECTADO: 'Sem comunicação recente. Verifique se o dispositivo está ligado e com internet. Se ele reiniciou, digite o novo código em Adicionar dispositivo: ele será reconhecido e o histórico mantido.',
+  REVOGADO: 'Para reconectar, ligue o dispositivo e digite o novo código em Adicionar dispositivo. O histórico é mantido.',
+  AGUARDANDO_PAREAMENTO: 'Mantenha o dispositivo ligado: ele conclui a conexão em alguns segundos.',
+};
+export const reconnectHint = value => hints[value] || '';
 // Código de associação exibido pelo dispositivo: 8 caracteres sem 0/O/1/I/L, formato XXXX-XXXX.
 export const formatPairingCode = value => {
   const clean = String(value || '').toUpperCase().replace(/[^23456789ABCDEFGHJKMNPQRSTUVWXYZ]/g, '').slice(0, 8);
   return clean.length > 4 ? `${clean.slice(0, 4)}-${clean.slice(4)}` : clean;
 };
 export const isPairingCodeComplete = value => formatPairingCode(value).length === 9;
+// Projeto Wokwi público já montado (circuito, sensores, firmware v2.2 e carregador em blocos).
+export const WOKWI_SIMULATOR_URL = 'https://wokwi.com/projects/482083225679215617';
+// Guia para quem usa o CEOS (sem detalhes de Azure, filas ou certificados).
+export const PHYSICAL_DEVICE_GUIDE_URL = 'https://github.com/RHU4N/ceos-mensageria/blob/main/docs/GUIA_IOT_USUARIO.md#esp32-f%C3%ADsico';
