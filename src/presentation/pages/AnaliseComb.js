@@ -189,7 +189,7 @@ function AnaliseComb() {
             <div className="row g-2">
               <div className="col">
                 <input
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   placeholder="n"
                   value={n}
@@ -204,7 +204,7 @@ function AnaliseComb() {
 
               <div className="col">
                 <input
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   placeholder="k (opcional)"
                   value={k}

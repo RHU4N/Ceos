@@ -153,28 +153,28 @@ function Energia() {
 
             <div className="row g-2">
               <div className="col">
-                <input type="number" className="form-control" placeholder="força / trabalho" value={forca} onChange={e => setForca(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="força / trabalho" value={forca} onChange={e => setForca(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="deslocamento / tempo / altura" value={desloc} onChange={e => setDesloc(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="deslocamento / tempo / altura" value={desloc} onChange={e => setDesloc(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="massa" value={massa} onChange={e => setMassa(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="massa" value={massa} onChange={e => setMassa(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="velocidade" value={vel} onChange={e => setVel(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="velocidade" value={vel} onChange={e => setVel(e.target.value)} disabled={loading} />
               </div>
             </div>
 
             <div className="row g-2 mt-2">
               <div className="col">
-                <input type="number" className="form-control" placeholder="g (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="k (constante elástica)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="x (altura / deformação)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="x (altura / deformação)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
               </div>
             </div>
 

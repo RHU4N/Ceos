@@ -169,31 +169,31 @@ function Cinetica() {
             {/* Inputs: render a set of common inputs; many actions reuse these names */}
             <div className="row g-2">
               <div className="col">
-                <input type="number" className="form-control" placeholder="s0" value={s0} onChange={e => setS0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="s0" value={s0} onChange={e => setS0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="sf / s" value={sf} onChange={e => setSf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="sf / s" value={sf} onChange={e => setSf(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="t0" value={t0} onChange={e => setT0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="t0" value={t0} onChange={e => setT0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="tf / t" value={tf} onChange={e => setTf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="tf / t" value={tf} onChange={e => setTf(e.target.value)} disabled={loading} />
               </div>
             </div>
 
             <div className="row g-2 mt-2">
               <div className="col">
-                <input type="number" className="form-control" placeholder="v0" value={v0} onChange={e => setV0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="v0" value={v0} onChange={e => setV0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="vf" value={vf} onChange={e => setVf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="vf" value={vf} onChange={e => setVf(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="v / ω" value={v} onChange={e => setV(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="v / ω" value={v} onChange={e => setV(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" className="form-control" placeholder="a / raio / angulo" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="a / raio / angulo" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
               </div>
             </div>
 

@@ -100,31 +100,31 @@ function MatematicaFinanceira() {
 			case 'variacao':
 				return (
 					<>
-						<input type="number" className="form-control mb-2" placeholder="p" value={inputs.p || ''} onChange={e => handleChange('p', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="v" value={inputs.v || ''} onChange={e => handleChange('v', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="p" value={inputs.p || ''} onChange={e => handleChange('p', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="v" value={inputs.v || ''} onChange={e => handleChange('v', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'variacao-percentual':
 				return (
 					<>
-						<input type="number" className="form-control mb-2" placeholder="vi (valor inicial)" value={inputs.vi || ''} onChange={e => handleChange('vi', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="vf (valor final)" value={inputs.vf || ''} onChange={e => handleChange('vf', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="vi (valor inicial)" value={inputs.vi || ''} onChange={e => handleChange('vi', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="vf (valor final)" value={inputs.vf || ''} onChange={e => handleChange('vf', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'juros-simples':
 				return (
 					<>
-						<input type="number" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="n (períodos)" value={inputs.n || ''} onChange={e => handleChange('n', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="n (períodos)" value={inputs.n || ''} onChange={e => handleChange('n', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'juros-compostos':
 				return (
 					<>
-						<input type="number" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
-						<input type="number" className="form-control mb-2" placeholder="t (períodos)" value={inputs.t || ''} onChange={e => handleChange('t', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="t (períodos)" value={inputs.t || ''} onChange={e => handleChange('t', e.target.value)} required disabled={loading} />
 					</>
 				);
 			default:
