@@ -1,12 +1,12 @@
 import React from "react";
 import "../components/Style.css"; // <-- ajuste para importar o CSS de componentes globais
-// import axios from 'axios';
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LoginUser from "../../domain/usecases/LoginUser";
 import UserApiRepository from "../../infrastructure/api/UserApiRepository";
-import { FaEnvelope, FaLock } from "react-icons/fa";
+import { FaEnvelope } from "react-icons/fa";
+import PasswordInput from "../components/PasswordInput";
 import { useLoading } from "../context/LoadingContext";
 import { speak, useTTS } from "../../hooks/useTTS";
 
@@ -70,6 +70,10 @@ const Login = () => {
                 type="email"
                 id="email"
                 name="email"
+                autoComplete="username"
+                inputMode="email"
+                autoCapitalize="none"
+                spellCheck="false"
                 placeholder="Digite seu e-mail"
                 className="form-control"
                 value={email}
@@ -83,24 +87,16 @@ const Login = () => {
             <label htmlFor="senha" className="form-label fw-bold">
               Senha
             </label>
-            <div className="input-group mb-2">
-              <span className="input-group-text bg-light">
-                <FaLock />
-              </span>
-              <input
-                type="password"
-                id="senha"
-                name="senha"
-                placeholder="Digite sua senha"
-                className="form-control"
-                value={senha}
-                onChange={(e) => setSenha(e.target.value)}
-                required
-                disabled={loading}
-                onMouseEnter={() => speak("Campo senha")}
-                onFocus={() => speak("Campo senha")}
-              />
-            </div>
+            <PasswordInput
+              id="senha"
+              placeholder="Digite sua senha"
+              value={senha}
+              onChange={(e) => setSenha(e.target.value)}
+              autoComplete="current-password"
+              required
+              disabled={loading}
+              onSpeak={() => speak("Campo senha")}
+            />
             <button
               type="submit"
               className="btn btn-primary w-100 mt-2 fw-bold"
