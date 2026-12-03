@@ -1,39 +1,11 @@
-/* Variáveis globais de cor (ajustadas para contraste WCAG 2.1 AA >= 4,5:1) */
-:root {
-  --color-banner-bg: #ffe066;
-  --color-primary: #0b5ed7;
-  --color-primary-dark: #084298;
-  --color-secondary: #1565c0;
-  --color-secondary-light: #e0edfc;
-  --color-terciary-light: #12538a;
-  --color-light: #ffffff;
-  --color-accent: #b84400;
-  --color-success: #007a47;
-  --color-purple: #662d91;
-  --color-purple-light: #7936c9;
-  --color-purple-dark: rgb(47, 14, 90);
-  --color-purple-bg: #7936c9;
-  --color-bg: #ffffff;
-  --color-text: #222222;
-  --color-footer: #0b5ed7;
-  --color-footer-dark: #0d47a1;
-  --color-footer-light: #e7c2ff;
-  --color-border: #ddd;
-  --color-list-bg: #f4f4f4;
-  --color-list-hover: #fdfdfd6c;
-  --color-shadow: rgba(0, 0, 0, 0.1);
-  --bs-primary: #0b5ed7;
-  --bs-link-color: #0b5ed7;
-  --bs-link-hover-color: #084298;
-  --bs-code-color: #9e1c5b;
-}
+/* Tokens (cores, tipografia, espaçamentos...) ficam em src/styles/tokens.css */
 
 /* Reset e utilidades globais */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family-base);
 }
 
 html,
@@ -41,7 +13,7 @@ body {
     height: 100%;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-family-base);
     background: var(--color-bg);
     color: var(--color-text);
     line-height: 1.6;
