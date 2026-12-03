@@ -246,7 +246,7 @@ function Funcao() {
         <div className="row g-2">
           <div className="col">
             <input
-              type="number"
+              type="number" step="any"
               className="form-control"
               placeholder="a"
               value={a}
@@ -259,7 +259,7 @@ function Funcao() {
 
           <div className="col">
             <input
-              type="number"
+              type="number" step="any"
               className="form-control"
               placeholder="b"
               value={b}
@@ -273,7 +273,7 @@ function Funcao() {
           {tipo === "funcao2" && (
             <div className="col">
               <input
-                type="number"
+                type="number" step="any"
                 className="form-control"
                 placeholder="c"
                 value={c}
@@ -287,7 +287,7 @@ function Funcao() {
 
           <div className="col">
             <input
-              type="number"
+              type="number" step="any"
               className="form-control"
               placeholder="x"
               value={x}

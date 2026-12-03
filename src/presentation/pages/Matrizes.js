@@ -40,7 +40,7 @@ function MatrixBoard({ title, matrix, rows, cols, onCellChange }) {
           Array.from({ length: cols }).map((__, colIndex) => (
             <input
               key={`${title}-${rowIndex}-${colIndex}`}
-              type="number"
+              type="number" step="any"
               className="form-control"
               value={matrix[rowIndex]?.[colIndex] ?? ''}
               onChange={(event) => onCellChange(rowIndex, colIndex, event.target.value)}
@@ -190,7 +190,7 @@ function Matrizes() {
                 <label htmlFor="matrizes-largura-a" className="form-label">Largura da matriz A</label>
                 <input
                   id="matrizes-largura-a"
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   min={1}
                   max={8}
@@ -204,7 +204,7 @@ function Matrizes() {
                 <label htmlFor="matrizes-altura-a" className="form-label">Altura da matriz A</label>
                 <input
                   id="matrizes-altura-a"
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   min={1}
                   max={8}
@@ -218,7 +218,7 @@ function Matrizes() {
                 <label htmlFor="matrizes-largura-b" className="form-label">Largura da matriz B</label>
                 <input
                   id="matrizes-largura-b"
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   min={1}
                   max={8}
@@ -232,7 +232,7 @@ function Matrizes() {
                 <label htmlFor="matrizes-altura-b" className="form-label">Altura da matriz B</label>
                 <input
                   id="matrizes-altura-b"
-                  type="number"
+                  type="number" step="any"
                   className="form-control"
                   min={1}
                   max={8}

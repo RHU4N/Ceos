@@ -127,10 +127,10 @@ function Concentracao() {
             {action === 'molaridade' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="moles" value={moles} onChange={e => setMoles(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="moles" value={moles} onChange={e => setMoles(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
@@ -138,10 +138,10 @@ function Concentracao() {
             {action === 'normalidade' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="equivalentes" value={equivalentes} onChange={e => setEquivalentes(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="equivalentes" value={equivalentes} onChange={e => setEquivalentes(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
@@ -149,10 +149,10 @@ function Concentracao() {
             {action === 'percentual' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="massa soluto (g)" value={massaSoluto} onChange={e => setMassaSoluto(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="massa soluto (g)" value={massaSoluto} onChange={e => setMassaSoluto(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" className="form-control" placeholder="massa solução (g)" value={massaSolucao} onChange={e => setMassaSolucao(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="massa solução (g)" value={massaSolucao} onChange={e => setMassaSolucao(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
