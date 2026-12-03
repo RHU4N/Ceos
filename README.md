@@ -25,14 +25,18 @@ personalizadas, e um painel para os dispositivos IoT (ESP32) associados à conta
 - **Explicação dos resultados**: fórmula, substituição e resolução, com números em pt-BR. Os erros de validação
   mostram a mensagem da API (por exemplo, "O intervalo de tempo deve ser diferente de zero.").
 - **Conta de usuário**: cadastro, login, logout, edição de perfil e troca de senha.
+  - Regras iguais às da API e do app: senha de 8 a 64 caracteres sem exigência de símbolos (bloqueia senhas
+    comuns), telefone opcional, erro mostrado no próprio campo e opção de mostrar a senha.
   - A sessão usa cookies HttpOnly emitidos pela LoginAPICeos; nenhum token fica no `localStorage`.
   - Na Vercel, as chamadas passam pelo proxy `/api/login`, no mesmo domínio da aplicação.
 - **Histórico** de cálculos por usuário: listar, excluir item, limpar tudo e exportar em JSON ou CSV.
 - **Favoritos** (calculadoras e funções) e **funções personalizadas**: criar, validar, editar, executar e excluir
   fórmulas como `0.5 * m * v^2`.
 - **Meu IoT**:
-  - associação de dispositivo pelo código `XXXX-XXXX` exibido no ESP32, sem copiar tokens;
-  - lista de dispositivos com estado de conexão;
+  - associação em uma tela: escolher o simulador (link direto para o projeto Wokwi) ou um ESP32, digitar o código
+    `XXXX-XXXX` e confirmar, sem copiar tokens;
+  - um aparelho que reiniciou é reconhecido e reconectado mantendo o histórico;
+  - lista de dispositivos com estado de conexão baseado no último contato real e dica do que fazer;
   - painel com temperatura, umidade e pressão, histórico, pedidos de leitura e notificações;
   - opções para desconectar e remover um dispositivo.
 - **Ponto de orvalho com dados IoT**: a calculadora pode usar a temperatura e a umidade de uma medição real do
@@ -78,10 +82,11 @@ src/
   domain/            casos de uso e regras (inclui pareamento do ponto de orvalho com IoT)
   infrastructure/    clientes da MathAPI e da LoginAPICeos (apiClient, mathApiClient, iotApi)
   presentation/      páginas, componentes, contexto de sessão e módulo IoT
+  styles/tokens.css  design tokens (cores, tipografia, espaçamento, foco); importado primeiro
   __tests__/         testes Jest
 public/              HTML base e imagens estáticas
 scripts/             start/build com validação de configuração e verificações do toolchain
-docs/                notas técnicas (migração para Azure, Blob, IoT, auditorias)
+docs/                notas técnicas (migração para Azure, Blob, IoT, auditorias) e a revisão geral de 03/12/2026
 ```
 
 ## Pré-requisitos
@@ -153,6 +158,8 @@ foram substituídas pela Azure e não são mais usadas.
 - LoginAPICeos: https://loginapi-ceos.azurewebsites.net/health
 - MathAPI: https://mathapi-ceos.azurewebsites.net/
 - Aplicativo Android: https://github.com/RHU4N/CeosApp/releases/latest
+- Guia do IoT para o usuário: https://github.com/RHU4N/ceos-mensageria/blob/main/docs/GUIA_IOT_USUARIO.md
+- Revisão geral e padronização (03/12/2026): [docs/REVISAO_GERAL_PADRONIZACAO_CEOS.md](docs/REVISAO_GERAL_PADRONIZACAO_CEOS.md)
 
 ## Equipe
 
