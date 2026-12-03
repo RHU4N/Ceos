@@ -1,3 +1,11 @@
-# https://www.robotstxt.org/robotstxt.html
+# Páginas públicas podem ser indexadas; áreas da conta não.
 User-agent: *
-Disallow:
+Disallow: /iot
+Disallow: /historico
+Disallow: /favoritos
+Disallow: /funcoes-personalizadas
+Disallow: /login
+Disallow: /register
+Disallow: /forgot-password
+
+Sitemap: https://ceos-puce.vercel.app/sitemap.xml

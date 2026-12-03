@@ -424,3 +424,22 @@ body.loading-global .btn {
 
 
 
+
+/* Página não encontrada (404) */
+.not-found {
+  max-width: 640px;
+  margin: var(--spacing-xl) auto;
+  padding: 0 var(--spacing-md);
+  text-align: center;
+}
+.not-found h1 {
+  color: var(--color-primary);
+  margin-bottom: var(--spacing-md);
+}
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}

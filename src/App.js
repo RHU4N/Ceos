@@ -30,6 +30,8 @@ import Historico from './presentation/pages/Historico';
 import Favoritos from './presentation/pages/Favoritos';
 import FuncoesPersonalizadas from './presentation/pages/FuncoesPersonalizadas';
 import CatalogoCalculadoras from './presentation/pages/CatalogoCalculadoras';
+import NotFound from './presentation/pages/NotFound';
+import RouteTitle from './presentation/components/RouteTitle';
 // import Feedback from './presentation/pages/Feedback';
 import { AuthProvider } from './presentation/context/AuthContext';
 import { FavoritesProvider } from './presentation/context/FavoritesContext';
@@ -44,6 +46,7 @@ function App() {
         <LoadingProvider>
           <Router>
             <IoTNotificationProvider>
+            <RouteTitle />
             <Navbar />
             <main>
               <Routes>
@@ -75,6 +78,7 @@ function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
                 {/* <Route path="/feedback" element={<Feedback />} /> */}
+                <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
             <Footer />
