@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { FaEnvelope } from 'react-icons/fa';
 import './Style.css';
 import { speak, useTTS } from '../../hooks/useTTS';
 
@@ -23,28 +22,20 @@ const ForgotPassword = () => {
         >
           Recuperar Senha
         </h1>
-        <form onSubmit={(e) => e.preventDefault()} aria-label="Recuperação de senha indisponível">
-          <label htmlFor="forgot-email" className="form-label fw-bold">E-mail cadastrado</label>
-          <div className="input-group mb-2">
-            <span className="input-group-text bg-light" aria-hidden="true"><FaEnvelope /></span>
-            <input
-              type="email"
-              id="forgot-email"
-              className="form-control"
-              placeholder="Recuperação por e-mail indisponível"
-              disabled
-            />
-          </div>
-          <button type="button" className="btn btn-secondary w-100 mt-2 fw-bold" disabled>
-            Recuperação automática indisponível
-          </button>
-          <div className="alert alert-info mt-3 mb-0" role="status">
-            <strong>Fluxo indisponível nesta versão:</strong> a recuperação automática de senha por e-mail depende de suporte na LoginAPI. Se ainda tiver acesso à conta, altere sua senha em <strong>Editar perfil</strong> após entrar; caso contrário, contate{' '}
+        {/* Sem envio de e-mail na API, não há formulário: só o caminho real para recuperar o acesso. */}
+        <p>A recuperação automática por e-mail ainda não está disponível.</p>
+        <ul className="mb-0">
+          <li className="mb-2">
+            <strong>Lembra a senha atual?</strong> Entre e altere-a em <strong>Editar perfil</strong>.
+          </li>
+          <li>
+            <strong>Não consegue entrar?</strong> Escreva para{' '}
             <a href="mailto:ceoscalculadora.suporte@gmail.com" className="fw-semibold">
               ceoscalculadora.suporte@gmail.com
-            </a>.
-          </div>
-        </form>
+            </a>{' '}
+            usando o e-mail da sua conta.
+          </li>
+        </ul>
         <div className="mt-3 text-center small d-flex justify-content-center flex-wrap gap-2">
           <Link to="/login" className="text-decoration-none">Voltar para o login</Link>
           <span aria-hidden="true">|</span>
