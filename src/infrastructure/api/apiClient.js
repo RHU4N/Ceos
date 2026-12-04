@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { loginApiUrl as authBaseUrl } from '../../config/apiConfig';
+import { httpErrorMessage } from './httpErrorMessage';
 
 // O JWT é mantido pelo navegador em um cookie HttpOnly, não no localStorage.
 const apiClient = axios.create({ withCredentials: true });
@@ -33,8 +34,8 @@ apiClient.interceptors.response.use(
   (res) => res,
   async (error) => {
     const status = error && error.response && error.response.status;
-    const apiMessage = error?.response?.data?.error?.message;
-    if (apiMessage) error.message = apiMessage;
+    // Mensagem da API ou, sem ela, uma frase clara pelo status (nunca "Network Error").
+    error.message = httpErrorMessage(error);
     const request = error?.config;
     if (
       status === 401 &&

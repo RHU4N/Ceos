@@ -1,9 +1,4 @@
 /* Active submenu styling is handled by tool-specific rules below */
-/* TODO: Transferir os estilos CSS corretos para este arquivo.
-    - Organizar os seletores e classes conforme a estrutura dos componentes.
-    - Remover estilos duplicados ou não utilizados.
-    - Garantir que as importações deste arquivo estejam corretas nos componentes React.
-*/
 
 /* Estilos globais de componentes reutilizáveis */
 
@@ -30,7 +25,7 @@
 .navbar .logo > a {
   font-size: clamp(1.1rem, 2.2vw, 1.55rem) !important;
   line-height: 1 !important;
-  color: #ffffff !important;
+  color: var(--color-white) !important;
 }
 .navbar .logo img {
   height: clamp(2.1rem, 4.5vw, 2.9rem) !important;
@@ -39,7 +34,7 @@
 }
 
 .navbar .dropdown { text-decoration: none; color: var(--color-light); font-weight: bold; }
-.navbar .logo { font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-family: 'Times New Roman', Times, serif; font-weight: bold; }
+.navbar .logo { font-size: clamp(1.1rem, 2.2vw, 1.6rem); font-family: var(--font-family-serif); font-weight: bold; }
 
 /* Menu e Dropdown semânticos */
 .navbar-brand-row {
@@ -51,10 +46,10 @@
 
 .navbar-toggle {
   display: none;
-  background-color: #0d47a1;
-  color: #ffffff;
+  background-color: var(--color-footer-dark);
+  color: var(--color-white);
   border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 6px 12px;
   font-weight: 600;
   font-size: 0.95rem;
@@ -62,8 +57,8 @@
 }
 
 .navbar-toggle:hover {
-  background-color: #08306b;
-  color: #ffffff;
+  background-color: var(--color-navy);
+  color: var(--color-white);
 }
 
 .navbar-collapse-panel {
@@ -97,7 +92,7 @@
 
 .navbar .menu > li:hover {
   background: rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .menu a,
@@ -131,7 +126,7 @@
   list-style: none;
   padding: 8px;
   margin: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.16);
   min-width: 170px;
   z-index: 1100;
@@ -142,7 +137,7 @@
   padding: 8px 10px;
   display: block;
   text-align: left;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
 }
 
 .submenu::before {
@@ -153,7 +148,7 @@
   transform: none;
   border-width: 8px;
   border-style: solid;
-  border-color: transparent transparent rgb(255, 255, 255) transparent;
+  border-color: transparent transparent var(--color-white) transparent;
 }
 
 .dropdown:hover .submenu,
@@ -172,12 +167,12 @@
   border: 3px solid var(--color-accent);
   color: var(--color-accent);
   padding: 8px 16px;
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
   display: inline-block;
 }
 .submenu a[href="/matematica"]:hover,
 .submenu li.active > a[href="/matematica"] {
-  background: linear-gradient(90deg, #b84400, #d45500);
+  background: linear-gradient(90deg, var(--color-accent), var(--color-orange-dark));
   color: var(--color-light) !important;
   border-color: transparent !important;
   box-shadow: 0 8px 28px rgba(184, 68, 0, 0.16);
@@ -189,12 +184,12 @@
   border: 3px solid var(--color-purple);
   color: var(--color-purple);
   padding: 8px 16px;
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
   display: inline-block;
 }
 .submenu li:nth-child(2) > a:hover,
 .submenu li.active:nth-child(2) > a {
-  background: linear-gradient(90deg, #662d91, #7936c9);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-purple-light));
   color: var(--color-light) !important;
   border-color: transparent !important;
 }
@@ -205,12 +200,12 @@
   border: 3px solid var(--color-success);
   color: var(--color-success);
   padding: 8px 16px;
-  border-radius: 28px;
+  border-radius: var(--radius-xl);
   display: inline-block;
 }
 .submenu li:nth-child(3) > a:hover,
 .submenu li.active:nth-child(3) > a {
-  background: linear-gradient(90deg, #007a47, #008c52);
+  background: linear-gradient(90deg, var(--color-success), var(--color-green-dark));
   color: var(--color-light) !important;
   border-color: transparent !important;
 }
@@ -219,7 +214,7 @@
 .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
 .buttons .btn {
   padding: 7px 13px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   text-decoration: none;
   font-weight: bold;
   text-align: center;
@@ -227,19 +222,19 @@
   align-items: center;
   justify-content: center;
 }
-.btn-light { background: #ffffff; color: #0d47a1; }
-.btn-light:hover { background: #0d47a1; color: #ffffff; }
-.btn-dark { background: var(--color-purple-bg); color: #ffffff; }
+.btn-light { background: var(--color-white); color: var(--color-footer-dark); }
+.btn-light:hover { background: var(--color-footer-dark); color: var(--color-white); }
+.btn-dark { background: var(--color-purple-bg); color: var(--color-white); }
 .btn-dark:hover { background: var(--color-purple-dark); color: var(--color-footer-light); }
 
 .navbar-tts-btn,
 .navbar .btn-primary {
-  background-color: #0d47a1 !important;
+  background-color: var(--color-footer-dark) !important;
   border: 1px solid rgba(255, 255, 255, 0.45) !important;
-  color: #ffffff !important;
+  color: var(--color-white) !important;
   font-weight: 600;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -247,14 +242,14 @@
 
 .navbar-tts-btn:hover,
 .navbar .btn-primary:hover {
-  background-color: #08306b !important;
-  color: #ffffff !important;
+  background-color: var(--color-navy) !important;
+  color: var(--color-white) !important;
 }
 
 .navbar-user-name {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--color-white);
   font-weight: 600;
   padding: 4px 6px;
   display: inline-flex;
@@ -269,31 +264,31 @@
 
 .navbar-user-name:hover {
   background: rgba(255, 255, 255, 0.16);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 .btn-sair-ceos {
-  background: #ffffff;
-  color: #c82333;
-  border: 1px solid #c82333;
+  background: var(--color-white);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
   font-weight: 600;
 }
 
 .btn-sair-ceos:hover {
-  background: #c82333;
-  color: #ffffff;
-  border-color: #c82333;
+  background: var(--color-danger);
+  color: var(--color-white);
+  border-color: var(--color-danger);
 }
 
 /* Footer */
 .footer {
-  background-color: #f8f9fa;
-  color: #444444;
+  background-color: var(--color-gray-50);
+  color: var(--color-gray-700);
   padding: 25px 10px;
   text-align: center;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--color-gray-200);
   margin-top: 40px;
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: var(--font-family-ui);
   position: relative;
 }
 
@@ -317,7 +312,7 @@
 
 .footer-logo span {
   color: var(--color-secondary);
-  font-family: "Times New Roman";
+  font-family: var(--font-family-serif);
   font-size: 2rem;
   font-weight: 400;
   line-height: 1.2;
@@ -331,7 +326,7 @@
 
 .footer-text {
   font-size: 0.95rem;
-  color: #444444;
+  color: var(--color-gray-700);
   margin: 0;
 }
 
@@ -439,8 +434,8 @@ main {
 
 .about {
   font-size: 109%;
-  background: linear-gradient(135deg, #662d91 0%, #007a47 100%);
-  color: #fff;
+  background: linear-gradient(135deg, var(--color-purple) 0%, var(--color-success) 100%);
+  color: var(--color-white);
   padding: 60px 10%;
   border-radius: 15px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -460,7 +455,7 @@ main {
   inset: 0;
   background: linear-gradient(135deg, rgba(102, 45, 145, 0.08), rgba(0, 122, 71, 0.08));
   z-index: -1;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
 }
 
 .about h1,

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useLocation } from 'react-router-dom';
-// import axios from "axios";
 import { FaWandMagicSparkles } from 'react-icons/fa6';
-import './Style.css'; // <-- ajuste para importar o CSS correto da página
+import './Style.css';
 
 import MathApiRepository from '../../infrastructure/api/MathApiRepository';
 import CalcularFuncao from '../../domain/usecases/CalcularFuncao';
@@ -323,7 +322,7 @@ function Funcao() {
               width: "140px"
             }}
           >
-            <FaWandMagicSparkles style={{ fontSize: 22, color: "#a883ee" }} />
+            <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
             <span style={{ fontSize: 15 }}>Limpar</span>
           </button>
         </div>

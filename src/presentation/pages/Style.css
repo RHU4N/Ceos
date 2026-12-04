@@ -1,10 +1,10 @@
 /* Estilos específicos das páginas */
 .banner{
   margin: 0 auto; /* header safe area controlled by global padding */
-  background: linear-gradient(90deg, #ffe066, #ffa726);
+  background: linear-gradient(90deg, var(--color-highlight), #ffa726);
   background-size: 200% 200%;
   animation: gradientMove 6s ease infinite;
-  color: #1f1638;
+  color: var(--color-ink);
   text-align: center;
   /* Reduced vertical padding so banner uses less vertical space */
   padding: clamp(0.5rem, 2vw, 1.25rem) clamp(1rem, 4vw, 3rem);
@@ -12,7 +12,7 @@
   max-width: 1200px;
   width: calc(100% - 2rem);
   border-radius: 0 0 10px 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 8px var(--color-shadow);
   display: flex; 
   justify-content: center; 
   align-items: center; 
@@ -22,18 +22,18 @@
     font-size: 1.2rem;
     padding-top: 1rem;
     font-weight: bold;
-    color: #1f1638;
+    color: var(--color-ink);
 }
 
 .banner:hover {
   filter: brightness(1.03);
-  transition: 0.3s ease;
+  transition: var(--duration-slow) ease;
 }
 
 .banner-btn {
-  background: #ffffff;
-  color: #662d91;
-  border: 2px solid #662d91;
+  background: var(--color-white);
+  color: var(--color-purple);
+  border: 2px solid var(--color-purple);
   border-radius: 50px;
   padding: 5px 20px;
   margin-top: 10px;
@@ -41,13 +41,13 @@
   font-weight: bold;
   text-decoration: none;
   display: inline-block;
-  transition: 0.3s ease;
+  transition: var(--duration-slow) ease;
 }
 
 .banner-btn:hover {
-  background: #007a47;
-  border-color: #007a47;
-  color: #ffffff;
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: var(--color-white);
 }
 
 /* Containers principais */
@@ -79,7 +79,7 @@
   padding: 1rem;
   box-sizing: border-box;
   gap: 1.5rem;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 
 /* Center and balance columns inside page-container */
@@ -164,7 +164,7 @@
     padding-right: 1%;
     padding-left: 8%;
     padding-bottom: 20px;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 } */
 .container {
     align-items: center;
@@ -179,7 +179,7 @@
     max-width: 1200px;
     padding: 2%;
     margin: 20px auto;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
     position: static;
     margin-bottom: 100px;
 }
@@ -188,9 +188,9 @@
 /* Seções da Home */
 .left-section { flex: 1 1 420px; padding-right: 1rem; box-sizing: border-box; }
 .left-section h2 { font-size: clamp(1.2rem, 3.6vw, 2.4rem); line-height: 1.3; }
-.left-section p { margin-top: 12px; font-size: clamp(1rem, 2.2vw, 1.25rem); color: #444; }
+.left-section p { margin-top: 12px; font-size: clamp(1rem, 2.2vw, 1.25rem); color: var(--color-gray-700); }
 .math {
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -198,7 +198,7 @@
   font-weight: bold;
 }
 .physics {
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -206,7 +206,7 @@
   font-weight: bold;
 }
 .chemistry {
-  background: linear-gradient(90deg, #662d91, #b833ff);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-violet));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -232,16 +232,16 @@
   text-decoration: none;
 }
 .math-tool { background: var(--color-light); border: 3px solid var(--color-accent); color: var(--color-accent); }
-.math-tool:hover { background: linear-gradient(90deg, #b84400, #d45500); color: var(--color-light); border: 3px solid transparent; transition: 0.3s;}
+.math-tool:hover { background: linear-gradient(90deg, var(--color-accent), var(--color-orange-dark)); color: var(--color-light); border: 3px solid transparent; transition: var(--duration-slow);}
 .physics-tool { background: var(--color-light); border: 3px solid var(--color-success); color: var(--color-success); }
-.physics-tool:hover { background: linear-gradient(90deg, #007a47, #008c52); color: var(--color-light); border: 3px solid transparent; transition: 0.3s;}
+.physics-tool:hover { background: linear-gradient(90deg, var(--color-success), var(--color-green-dark)); color: var(--color-light); border: 3px solid transparent; transition: var(--duration-slow);}
 .chemistry-tool { background: var(--color-light); border: 3px solid var(--color-purple); color: var(--color-purple);}
-.chemistry-tool:hover { background: linear-gradient(90deg, #662d91, #7936c9); color: var(--color-light); border: 3px solid transparent; transition: 0.3s; }
+.chemistry-tool:hover { background: linear-gradient(90deg, var(--color-purple), var(--color-purple-light)); color: var(--color-light); border: 3px solid transparent; transition: var(--duration-slow); }
 
 /* Página Matematica: cards */
 .card {
   position: relative;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: white;
   z-index: 1;
   width: 100%;
@@ -291,7 +291,7 @@
   max-height: 14rem;
   object-fit: cover;
   display: block;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   box-shadow: 0 4px 12px rgba(0,0,0,0.22);
 }
 
@@ -304,13 +304,13 @@
   inset: 0;
   padding: 2px; /* espessura da borda */
   border-radius: inherit;
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
   -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+    linear-gradient(var(--color-white) 0 0) content-box,
+    linear-gradient(var(--color-white) 0 0);
   mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
+    linear-gradient(var(--color-white) 0 0) content-box,
+    linear-gradient(var(--color-white) 0 0);
   -webkit-mask-composite: xor;
           mask-composite: exclude;
   opacity: 0;
@@ -319,7 +319,7 @@
 
 /* Override border gradient for physics cards */
 .physics-card::before {
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
 }
 
 /* Ensure decorative overlay doesn't block clicks */
@@ -332,7 +332,7 @@
 }
 
 .card:hover .card-title{
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -341,7 +341,7 @@
 
 /* Physics card title gradient on hover */
 .physics-card:hover .card-title{
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -351,9 +351,9 @@
 /* Química card variant: purple gradient */
 .chemistry-card { max-width: 260px; width: 100%; }
 .chemistry-card { min-height: 420px; }
-.chemistry-card::before { background: linear-gradient(90deg, #662d91, #b833ff); }
+.chemistry-card::before { background: linear-gradient(90deg, var(--color-purple), var(--color-violet)); }
 .chemistry-card:hover .card-title {
-  background: linear-gradient(90deg, #662d91, #b833ff);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-violet));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -362,10 +362,10 @@
 
 /* Explanation card variant using chemistry gradient */
 .chemistry-explain::before {
-  background: linear-gradient(90deg, #662d91, #b833ff);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-violet));
 }
 .chemistry-explain .card-title {
-  background: linear-gradient(90deg, #662d91, #b833ff);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-violet));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -373,7 +373,7 @@
 
 /* Force purple gradient on hover for explanation cards to override generic orange hover */
 .chemistry-explain:hover .card-title {
-  background: linear-gradient(90deg, #662d91, #b833ff);
+  background: linear-gradient(90deg, var(--color-purple), var(--color-violet));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -382,34 +382,34 @@
 
 /* Math and Physics explanation variants */
 .math-explain::before {
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
 }
 .math-explain .card-title {
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 .math-explain:hover .card-title {
-  background: linear-gradient(90deg, #ff6600, #ffcc00);
+  background: linear-gradient(90deg, var(--color-orange), var(--color-yellow));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 .physics-explain::before {
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
 }
 .physics-explain .card-title {
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 .physics-explain:hover .card-title {
-  background: linear-gradient(90deg, #00c672, #66ffb3);
+  background: linear-gradient(90deg, var(--color-green), var(--color-mint));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -472,7 +472,7 @@
 
 /* CARD das páginas de operações matemáticas */
 .op-card {
-  background: #ffffff;
+  background: var(--color-white);
   border-radius: 16px;
   padding: 32px 28px;
   box-shadow: 0px 8px 24px rgba(0,0,0,0.08);
@@ -486,12 +486,12 @@
   pointer-events: auto;
 
   /* Transição suave para hover */
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
 }
 
 .op-card:hover{
   transform: translateY(-2px);
-  box-shadow: 0px 12px 28px rgba(0,0,0,0.1);
+  box-shadow: 0px 12px 28px var(--color-shadow);
 }
 
 .op-card .form-control:focus,
@@ -501,28 +501,28 @@
 }
 
 .op-card .btn-primary {
-  background: linear-gradient(135deg, #5b35e5, #4320c4);
+  background: linear-gradient(135deg, var(--color-indigo), var(--color-indigo-dark));
   border: none;
-  color: #ffffff;
+  color: var(--color-white);
   font-weight: 600;
   height: 46px;
-  border-radius: 10px;
-  transition: opacity 0.15s ease;
+  border-radius: var(--radius-control);
+  transition: opacity var(--duration-fast) ease;
 }
 
 .op-card .btn-primary:hover {
   opacity: 0.92;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .op-card .btn-secondary {
   background: #f1f1f1;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   height: 46px;
-  color: #222222;
+  color: var(--color-text);
   font-weight: 600;
   border: none;
-  transition: background-color 0.15s ease;
+  transition: background-color var(--duration-fast) ease;
 }
 
 .op-card .btn-secondary:hover {
@@ -531,13 +531,13 @@
 
 /* Alertas (resultado e erro) */
 .op-card .alert {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   font-size: 0.95rem;
 }
 
 /* Card de explicação (explanation) */
 .op-card .card {
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid #e8e8e8;
   padding: 16px;
 }
@@ -545,7 +545,7 @@
 /* Botões dentro do card de operações */
 .op-card button {
   padding: 10px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: none;
   cursor: pointer;
 }
@@ -564,7 +564,7 @@
 aside {
     width: 20%;
     background: #f9f9f9;
-    border-right: 2px solid #ff6600;
+    border-right: 2px solid var(--color-orange);
     padding: 20px 0;
 }
 .sidebar-header {
@@ -574,7 +574,7 @@ aside {
 }
 .add-btn {
     background: var(--color-accent);
-    color: #fff;
+    color: var(--color-white);
     border: none;
     border-radius: 50%;
     width: 32px;
@@ -598,9 +598,9 @@ main .grid {
     padding: 20px;
 }
 .grid-item {
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 8px;
+    background: var(--color-white);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-md);
     min-height: 120px;
 }
 
@@ -613,10 +613,10 @@ main .grid {
   left: 50%;
   top: -30px;
   transform: translateX(-50%);
-  background: #222;
-  color: #fff;
+  background: var(--color-text);
+  color: var(--color-white);
   padding: 4px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   font-size: 0.9em;
   white-space: nowrap;
   z-index: 10;
@@ -639,7 +639,7 @@ main .grid {
 @media (max-width: 600px) {
   .tool { width: min(92%, 220px); font-size: 16px; padding: 12px; box-sizing: border-box; }
   .tool-buttons { width: 100%; align-items: center; }
-  .container, .container2 { margin: 8px auto; border-radius: 4px; box-shadow: none; padding: 8px; }
+  .container, .container2 { margin: 8px auto; border-radius: var(--radius-xs); box-shadow: none; padding: 8px; }
   .left-section h2 { font-size: 1.35rem; }
   .right-section h3, .right-section h4 { font-size: 1.1rem; }
   .page-container { padding: 0.75rem; gap: 1rem; }
@@ -697,14 +697,14 @@ main .grid {
 .export-menu {
   box-shadow: 0 10px 30px rgba(0,0,0,0.12);
   border: 1px solid #ececec;
-  background: #fff;
-  border-radius: 10px;
+  background: var(--color-white);
+  border-radius: var(--radius-control);
   padding: 8px;
 }
 .export-menu .btn { text-align: left; }
 .export-menu button { background: transparent; border: 1px solid transparent; }
-.export-menu button:hover { background: #eef4ff; border-color: #d6e4ff; color: #0b5ed7; }
-.export-menu .btn { color: #0b5ed7; }
+.export-menu button:hover { background: #eef4ff; border-color: #d6e4ff; color: var(--color-primary); }
+.export-menu .btn { color: var(--color-primary); }
 
 /* Historico card action buttons */
 .historico-item-actions {
@@ -721,19 +721,19 @@ main .grid {
   width: 38px;
   height: 34px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   font-size: 14px;
   line-height: 1;
 }
 .historico-btn svg { width: 14px; height: 14px; }
-.historico-copy { background: #f8f9fa; border: 1px solid #dcdcdc; color: #444; }
-.historico-open { background: #fff; border: 1px solid #d7e6ff; color: #0b5ed7; }
-.historico-delete { background: #fff; border: 1px solid #f5c2c7; color: #b02a37; }
+.historico-copy { background: var(--color-gray-50); border: 1px solid #dcdcdc; color: var(--color-gray-700); }
+.historico-open { background: var(--color-white); border: 1px solid #d7e6ff; color: var(--color-primary); }
+.historico-delete { background: var(--color-white); border: 1px solid var(--color-error-border); color: var(--color-error); }
 .historico-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 12px rgba(0,0,0,0.06); }
 
 /* Improve export menu legibility */
 .export-menu { font-size: 0.95rem; padding: 8px; }
-.export-menu .btn { padding: 8px 10px; border-radius: 6px; text-align: left; }
+.export-menu .btn { padding: 8px 10px; border-radius: var(--radius-sm); text-align: left; }
 
 @media (max-width: 768px) {
   .historico-item-actions { justify-content: center; }
@@ -752,14 +752,14 @@ main .grid {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px 14px;
   font-weight: 600;
   font-size: 0.88rem;
   border: 1.5px solid #f0b429;
   background-color: #fffdf5;
   color: #8d5b00;
-  transition: all 0.15s ease;
+  transition: all var(--duration-fast) ease;
 }
 
 .ceos-btn-fav:hover,
@@ -776,7 +776,7 @@ main .grid {
 .op-card .ceos-chip-btn:focus-visible,
 .tool:focus-visible,
 .banner-btn:focus-visible {
-  outline: 3px solid #0b5ed7;
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
   box-shadow: 0 0 0 3px rgba(11, 94, 215, 0.25);
 }
@@ -784,14 +784,14 @@ main .grid {
 .ceos-btn-fav--active,
 .op-card .ceos-btn-fav--active {
   background-color: #b45309;
-  border-color: #92400e;
-  color: #ffffff;
+  border-color: var(--color-warning-dark);
+  color: var(--color-white);
 }
 
 .ceos-btn-fav--active:hover,
 .op-card .ceos-btn-fav--active:hover {
-  background-color: #92400e;
-  color: #ffffff;
+  background-color: var(--color-warning-dark);
+  color: var(--color-white);
 }
 
 .ceos-tab-group {
@@ -802,55 +802,55 @@ main .grid {
 
 .ceos-tab-btn,
 .op-card .ceos-tab-btn {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 8px 18px;
   font-weight: 600;
   font-size: 0.95rem;
-  border: 1.5px solid #cbd5e1;
-  background-color: #f8fafc;
+  border: 1.5px solid var(--color-slate-300);
+  background-color: var(--color-slate-50);
   color: #1e293b;
 }
 
 .ceos-tab-btn:hover,
 .op-card .ceos-tab-btn:hover {
   background-color: #e2e8f0;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .ceos-tab-btn--active,
 .op-card .ceos-tab-btn--active {
-  background-color: #1565c0;
-  border-color: #1565c0;
-  color: #ffffff;
+  background-color: var(--color-secondary);
+  border-color: var(--color-secondary);
+  color: var(--color-white);
 }
 
 .ceos-tab-btn--active:hover,
 .op-card .ceos-tab-btn--active:hover {
-  background-color: #0d47a1;
-  color: #ffffff;
+  background-color: var(--color-footer-dark);
+  color: var(--color-white);
 }
 
 .ceos-chip-btn,
 .op-card .ceos-chip-btn {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font-size: 0.86rem;
   font-weight: 600;
-  border: 1px solid #cbd5e1;
-  background-color: #ffffff;
+  border: 1px solid var(--color-slate-300);
+  background-color: var(--color-white);
   color: #334155;
 }
 
 .ceos-chip-btn:hover,
 .op-card .ceos-chip-btn:hover {
   background-color: #f1f5f9;
-  color: #0f172a;
+  color: var(--color-slate-900);
 }
 
 .ceos-chip-btn--danger,
 .op-card .ceos-chip-btn--danger {
-  border-color: #f5c2c7;
-  color: #b02a37;
+  border-color: var(--color-error-border);
+  color: var(--color-error);
   background-color: #fff5f5;
 }
 
@@ -861,9 +861,9 @@ main .grid {
 }
 
 .ceos-result-card {
-  background: #f8fafc;
+  background: var(--color-slate-50);
   border: 1px solid #dbeafe;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 16px;
 }
 

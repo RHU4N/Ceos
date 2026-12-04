@@ -719,7 +719,7 @@ function Estequiometria() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3" onClick={handleClear} disabled={loading}>
-                <FaWandMagicSparkles style={{ fontSize: 18, color: '#a883ee' }} />
+                <FaWandMagicSparkles style={{ fontSize: 18, color: 'var(--color-magic)' }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

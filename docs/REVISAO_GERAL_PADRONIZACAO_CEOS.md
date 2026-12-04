@@ -117,7 +117,8 @@ porque a API não tem essa rota. A página explica como trocar a senha em **Edit
 - aliases para os nomes antigos, para que os CSS existentes continuem funcionando;
 - breakpoints documentados.
 
-O CSS do IoT foi reescrito com os tokens. Os demais CSS continuam com os aliases e podem migrar aos poucos.
+O CSS do IoT foi reescrito com os tokens. Em 04/12/2026 os demais CSS e as cores inline em JS também passaram a usar os
+tokens (ver seção 18); um teste impede cor literal que já tenha token.
 
 No app, `src/constants/theme.js` já tinha cores, espaçamentos, raios e sombra; os componentes novos usam esses
 valores.
@@ -159,8 +160,8 @@ valores.
   menos 44 px, foco visível e erros anunciados.
 - Página 404 e títulos por rota ajudam leitores de tela e a navegação por abas.
 
-Não foi feita uma nova auditoria WCAG completa nesta revisão. A última verificação com axe-core é a da homologação
-de 28/11/2026, nas páginas inicial, catálogo, Função e Login.
+Em 04/12/2026, axe-core (WCAG 2.0/2.1/2.2 A e AA) foi executado em 23 rotas públicas, em desktop e celular, sem
+violações (seção 18). Lighthouse não foi executado.
 
 ## 11. Melhorias de UX
 
@@ -249,11 +250,10 @@ Não foram criados contas, dispositivos nem medições em produção.
 | Teste em ESP32 físico | Não havia hardware |
 | Migrar o sketch Arduino (`firmware/esp32-ceos`) para a associação por código | Usa o fluxo manual antigo, cuja interface saiu |
 | Portal de configuração de Wi-Fi (SoftAP) e criptografia de flash | Recomendados no registro de decisão; exigem hardware para validar |
-| Microsoft Clarity sem aviso de privacidade ou consentimento | Decisão do responsável pelo projeto (LGPD); não foi alterado |
-| Auditoria WCAG completa e Lighthouse | Não executados nesta revisão; não há nota a informar |
-| Migrar os demais CSS para os tokens | Funcionam pelos aliases; migração gradual |
-| Página `Feedback.js` sem rota | Código morto a remover ou reativar |
-| Auditoria das 12 calculadoras | Feita só a entrada de números (decimais, vírgula, negativos). As fórmulas não mudaram e continuam cobertas pelos 204 testes da MathAPI |
+| Lighthouse | Não executado; não há nota a informar |
+| 405 Method Not Allowed | Método não suportado numa rota existente ainda responde 404 |
+| Teste das páginas autenticadas com axe | O axe cobriu as 23 rotas públicas |
+| Revisão de fórmula de todas as calculadoras | Em 04/12 foram testadas entradas extremas em todos os domínios e corrigida a análise combinatória; as demais fórmulas não mudaram (258 testes da MathAPI) |
 | Papéis do Atlas pendentes de revisões anteriores | Exigem acesso administrativo |
 
 ## 17. Links dos PRs
@@ -263,3 +263,48 @@ Não foram criados contas, dispositivos nem medições em produção.
   [#28](https://github.com/RHU4N/Ceos/pull/28), [#29](https://github.com/RHU4N/Ceos/pull/29) e [#30](https://github.com/RHU4N/Ceos/pull/30) (esta documentação)
 - CeosApp: [#11](https://github.com/RHU4N/CeosApp/pull/11), [#12](https://github.com/RHU4N/CeosApp/pull/12)
 - ceos-mensageria: [#24](https://github.com/RHU4N/ceos-mensageria/pull/24)
+- Segunda rodada (04/12/2026): LoginAPICeos [#32](https://github.com/RHU4N/LoginAPICeos/pull/32),
+  MathAPI [#25](https://github.com/RHU4N/MathAPI/pull/25), Ceos [#31](https://github.com/RHU4N/Ceos/pull/31),
+  CeosApp [#13](https://github.com/RHU4N/CeosApp/pull/13)
+
+## 18. Segunda rodada: erros REST, tokens e limpeza (04/12/2026)
+
+**Erros e status HTTP.** As duas APIs respondem erros no mesmo envelope
+`{ success: false, error: { code, message, statusCode } }`, com o código derivado do status.
+
+| Situação | Antes | Agora |
+|---|---|---|
+| LoginAPI: banco fora do ar ao validar a sessão | 401 (o cliente deslogava o usuário) | 503 |
+| LoginAPI: recurso inexistente | 404 com código `INTERNAL_ERROR` ou `IOT_INVALID_INPUT` | 404 `<RECURSO>_NOT_FOUND` |
+| LoginAPI: JSON malformado, corpo grande | 400/500 sem padrão | 400 `INVALID_JSON`, 413 `PAYLOAD_TOO_LARGE` |
+| LoginAPI: reconectar dispositivo já associado | 201 | 200 (201 só quando cria) |
+| LoginAPI: 400 e 429 vistos pelo navegador | sem CORS: aparecia "falha de rede" | com CORS: o usuário lê a mensagem |
+| MathAPI: status decidido por palavras da mensagem | mensagens de validação válidas viravam 500 | o tipo do erro decide (400 ou 404) |
+| MathAPI: tipo de cálculo inexistente | 400 | 404 `NOT_FOUND` |
+| MathAPI: 422 em parte das rotas | 422 | 400 `VALIDATION_ERROR` |
+| MathAPI: resultado infinito ou indefinido | 200 com `null` | 400 com mensagem clara |
+
+Rotas `/iot/device/*` (firmware) não mudaram de contrato.
+
+**Correções de cálculo (MathAPI).** Fatorial de negativo, de decimal e acima de 170 agora é recusado (antes:
+`fatorial(-3)=1`, `fatorial(2.5)=3,75`, estouro de pilha em 200000). Combinação e arranjo com `k > n` são recusados
+(antes: `C(2,5)=0,0167`). Área, perímetro e volume recusam texto e negativos.
+
+**Front-end.** Microsoft Clarity removido. CSS e cores inline migrados para os tokens; capturas de 24 rotas em
+desktop e celular idênticas pixel a pixel antes/depois. `Feedback.js` (sem rota) removido. Mensagens de erro HTTP
+padronizadas na Web e no app: mensagem da API ou frase clara por status, nunca "Network Error" ou "[object Object]".
+O app usa as cores do tema em 14 telas; 20 telas do export web idênticas pixel a pixel.
+
+**Testes da rodada.**
+
+| Repositório | Resultado |
+|---|---|
+| LoginAPICeos | Jest 220, integração 45, paridade 3 (MongoMemoryServer), lint |
+| MathAPI | 258 testes, Newman 13/13, lint |
+| Ceos | 262 testes, ESLint sem avisos, build; axe sem violações em 23 rotas × 2 telas |
+| CeosApp | 49 testes, lint, `expo-doctor` 21/21 |
+| ceos-mensageria (contra a LoginAPI nova) | unitários 40, integração Azure (Azurite + Functions), simulador do firmware 8/8 |
+| Integração local no navegador | Web + LoginAPI (Mongo em memória) + MathAPI: 17/17 (cadastro, 409, login, cookie HttpOnly, cálculo, histórico, IoT, envelopes 404/400, logout, sem rastreador, sem erro de JS) |
+
+Nenhum teste alterou dados de produção.
+
