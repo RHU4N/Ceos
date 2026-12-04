@@ -249,8 +249,7 @@ Não foram criados contas, dispositivos nem medições em produção.
 | Teste em ESP32 físico | Não havia hardware |
 | Migrar o sketch Arduino (`firmware/esp32-ceos`) para a associação por código | Usa o fluxo manual antigo, cuja interface saiu |
 | Portal de configuração de Wi-Fi (SoftAP) e criptografia de flash | Recomendados no registro de decisão; exigem hardware para validar |
-| Desempenho no celular (Lighthouse) | Página inicial 81 no celular: o bundle único tem 137 KiB de JS não usado. Dividir as rotas com `React.lazy` resolve; deixado para depois da apresentação |
-| Formato decimal nos resultados | Painel IoT usa vírgula (24,6 °C); resultados das calculadoras usam ponto (16.65 °C) |
+| Boas práticas 96 no Lighthouse | Sem source maps publicados (regra do projeto) e o 401 esperado de `/auth/me` para visitante. Pular a checagem sem cache local trataria como deslogado quem tem cookie válido e cache apagado; mantido |
 | Acesso do MCP ao MongoDB Atlas | Desativado na organização do Atlas; só um Organization Owner pode ativar |
 | 405 Method Not Allowed | Método não suportado numa rota existente ainda responde 404 |
 | Teste das páginas autenticadas com axe | O axe cobriu as 23 rotas públicas |
@@ -340,4 +339,19 @@ publicados (regra do projeto) e o 401 esperado de `/auth/me` para visitante.
 histórico. Favoritos, funções personalizadas, dispositivos, medições, pedidos de leitura, notificações e associações
 ficavam órfãos. Corrigido em LoginAPICeos [#33](https://github.com/RHU4N/LoginAPICeos/pull/33), com teste de integração,
 e usado em produção para excluir as 4 contas do ensaio.
+
+### 19.1 Lighthouse e vírgula decimal (04/12, noite)
+
+- **Vírgula decimal.** `formatResult` (arquivo idêntico na Web e no app) passa a trocar o ponto entre dígitos dos textos
+  prontos da MathAPI ("16.65 °C" → "16,65 °C"). A tela do ponto de orvalho (Web e app) usa o formatador também nos
+  valores coletados, na depressão, nas variáveis, nos passos e no exemplo. Fórmulas em `<code>` continuam com ponto.
+- **framer-motion removido.** Era usado só no surgimento de "Sobre Nós"; agora é IntersectionObserver + CSS. JS principal
+  de 192 kB para 160 kB (gzip). As capturas de 24 rotas × 2 telas ficaram idênticas (só o exemplo do ponto de orvalho
+  mudou para vírgula); axe sem violações.
+- **Carregamento sob demanda testado e descartado.** Com `React.lazy` por rota o JS principal caía para 113 kB, mas no
+  preview da Vercel o LCP das calculadoras piorou cerca de 0,9 s (desempenho 96 → 91) por causa do download extra, sem
+  ganho na inicial.
+- **Medição no preview da Vercel**, celular, 3 execuções por página: inicial 92 a 94, ponto de orvalho 94 a 96,
+  Função 94 a 96 (produção antes da mudança: 95 a 96 nas três). A nota 81 da inicial medida antes foi uma execução com
+  TBT alto; as notas variam alguns pontos entre execuções nesta máquina.
 
