@@ -14,6 +14,10 @@ const formatNumber = (value) =>
     ? new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 8 }).format(value)
     : value > 0 ? 'infinito' : value < 0 ? '−infinito' : 'indefinido';
 
+// Textos prontos da MathAPI ("16.65 °C", "= 0.1") usam ponto; na tela o decimal é vírgula, como nos números.
+// Só troca o ponto entre dígitos, então fórmulas, unidades e listas não mudam.
+export const localizeDecimals = (text) => String(text).replace(/(\d)\.(\d)/g, '$1,$2');
+
 function label(key) {
   if (LABELS[key]) return LABELS[key];
   const words = String(key).replace(/_/g, ' ').replace(/([a-zà-ú])([A-Z])/g, '$1 $2').toLowerCase();
@@ -24,7 +28,7 @@ export function formatResult(value) {
   if (value === null || value === undefined || value === '') return '—';
   if (typeof value === 'number') return formatNumber(value);
   if (typeof value === 'boolean') return value ? 'Sim' : 'Não';
-  if (typeof value === 'string') return value;
+  if (typeof value === 'string') return localizeDecimals(value);
   if (Array.isArray(value)) {
     if (!value.length) return 'nenhum valor';
     if (value.every(Array.isArray)) return value.map((row) => `[ ${row.map(formatResult).join('   ')} ]`).join('\n');

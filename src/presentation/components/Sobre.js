@@ -1,16 +1,33 @@
-import React from 'react';
-import { motion } from "framer-motion"
+import React, { useEffect, useRef, useState } from 'react';
 import './Style.css';
 import { speak } from '../../hooks/useTTS';
 
-const Sobre = () => (
-  <motion.section
+// Aparece ao entrar na tela (classe .visible em Style.css), sem biblioteca de animação.
+// Sem IntersectionObserver, a seção já começa visível.
+function useRevealOnce(amount = 0.2) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(() => typeof window === 'undefined' || !('IntersectionObserver' in window));
+  useEffect(() => {
+    if (visible || !ref.current) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: amount });
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [visible, amount]);
+  return [ref, visible];
+}
+
+const Sobre = () => {
+  const [ref, visible] = useRevealOnce();
+  return (
+  <section
+    ref={ref}
     id="sobre-nos"
-    className='about'
-    initial={{ opacity: 0, y: 40 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    transition={{ duration: 1 }}
-    viewport={{ once: true, amount: 0.2 }}
+    className={visible ? 'about visible' : 'about'}
     tabIndex={0}
     onMouseEnter={() => speak('Sobre nós. Conheça a equipe e a missão do Céos')}
     onFocus={() => speak('Sobre nós. Conheça a equipe e a missão do Céos')}
@@ -25,7 +42,8 @@ const Sobre = () => (
     <p onMouseEnter={() => speak('Explore, aprenda e simplifique seus cálculos conosco')} onFocus={() => speak('Explore, aprenda e simplifique seus cálculos conosco')}>
       Explore, aprenda e simplifique seus cálculos conosco! Estamos sempre em busca de melhorias e novas funcionalidades, porque acreditamos que juntos podemos transformar a educação em algo ainda mais acessível e inspirador.
     </p>
-  </motion.section>
-);
+  </section>
+  );
+};
 
 export default Sobre;

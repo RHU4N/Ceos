@@ -446,7 +446,14 @@ main {
 
 .about.visible {
   opacity: 1;
-  transform: translateY(0);
+  /* "none" (não translateY(0)): sem transform no estado final, o ::before continua no lugar de antes. */
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about {
+    transition: none;
+  }
 }
 
 .about::before {
