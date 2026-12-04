@@ -490,7 +490,7 @@ function PontoDeOrvalho() {
                 <ExplanationCard
                   formula="γ = ln(UR/100) + (a·T)/(b+T); Td = (b·γ)/(a−γ) [a=17.62, b=243.12]"
                   examplePairs={['T=24 °C', 'UR=40%']}
-                  exampleText="T=24 °C, UR=40% → Td ≈ 9.56 °C"
+                  exampleText="T=24 °C, UR=40% → Td ≈ 9,56 °C"
                   onCopyExample={fillManualExample}
                 />
               </form>
@@ -662,12 +662,12 @@ function PontoDeOrvalho() {
                           <div className="row g-2 mb-2">
                             <div className="col-6">
                               <div className="small text-muted">Temperatura coletada</div>
-                              <div className="fs-5 fw-bold">{paired.temperatura} °C</div>
+                              <div className="fs-5 fw-bold">{formatResult(paired.temperatura)} °C</div>
                               <small className="text-muted">Sensor: {paired.tempSensorId}</small>
                             </div>
                             <div className="col-6">
                               <div className="small text-muted">Umidade relativa coletada</div>
-                              <div className="fs-5 fw-bold">{paired.umidadeRelativa} %</div>
+                              <div className="fs-5 fw-bold">{formatResult(paired.umidadeRelativa)} %</div>
                               <small className="text-muted">Sensor: {paired.humSensorId}</small>
                             </div>
                           </div>
@@ -732,12 +732,12 @@ function PontoDeOrvalho() {
             {resultado && (
               <div className="mt-3 ceos-result-card" role="region" aria-label="Resultado do ponto de orvalho">
                 <div className="alert alert-success mb-3">
-                  <strong>Ponto de Orvalho:</strong> {resultado.resultado}
+                  <strong>Ponto de Orvalho:</strong> {formatResult(resultado.resultado)}
                 </div>
 
                 {resultado.diferencaOrvalho !== undefined && (
                   <p className="mb-2">
-                    <strong>Depressão do ponto de orvalho (T − Td):</strong> {resultado.diferencaOrvalho} °C
+                    <strong>Depressão do ponto de orvalho (T − Td):</strong> {formatResult(resultado.diferencaOrvalho)} °C
                   </p>
                 )}
 
@@ -749,7 +749,7 @@ function PontoDeOrvalho() {
 
                 {resultado.variaveis && (
                   <p className="mb-2">
-                    <strong>Variáveis:</strong> T = {resultado.variaveis.T} °C, UR = {resultado.variaveis.UR}%, a = {resultado.variaveis.a}, b = {resultado.variaveis.b}
+                    <strong>Variáveis:</strong> T = {formatResult(resultado.variaveis.T)} °C, UR = {formatResult(resultado.variaveis.UR)}%, a = {formatResult(resultado.variaveis.a)}, b = {formatResult(resultado.variaveis.b)}
                   </p>
                 )}
 
@@ -764,7 +764,7 @@ function PontoDeOrvalho() {
                     <strong>Passos:</strong>
                     <ol className="mb-0 mt-1 ps-3">
                       {resultado.passos.map((passo, idx) => (
-                        <li key={idx} className="d-block m-0 p-1">{passo}</li>
+                        <li key={idx} className="d-block m-0 p-1">{formatResult(passo)}</li>
                       ))}
                     </ol>
                   </div>

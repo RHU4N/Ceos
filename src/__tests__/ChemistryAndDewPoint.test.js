@@ -265,7 +265,7 @@ describe('Quimica, Solucoes, Estequiometria, Termoquimica & PontoDeOrvalho', () 
       data: { temperatura: 24, umidadeRelativa: 40, origem: 'manual' },
     });
     const dewResult = await screen.findByRole('region', { name: 'Resultado do ponto de orvalho' });
-    expect(within(dewResult).getByText('9.56 °C')).toBeInTheDocument();
+    expect(within(dewResult).getByText('9,56 °C')).toBeInTheDocument();
     expect(saveHistorico).toHaveBeenCalledWith(
       expect.objectContaining({
         tipo: 'Fisica:Termologia:PontoDeOrvalho',
@@ -384,7 +384,7 @@ describe('Quimica, Solucoes, Estequiometria, Termoquimica & PontoDeOrvalho', () 
       })
     );
     const iotResult = await screen.findByRole('region', { name: 'Resultado do ponto de orvalho' });
-    expect(within(iotResult).getByText('14.76 °C')).toBeInTheDocument();
+    expect(within(iotResult).getByText('14,76 °C')).toBeInTheDocument();
 
     jest.useRealTimers();
   });
