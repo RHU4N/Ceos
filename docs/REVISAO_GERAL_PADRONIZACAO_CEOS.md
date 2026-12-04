@@ -245,12 +245,13 @@ Não foram criados contas, dispositivos nem medições em produção.
 
 | Pendência | Motivo |
 |---|---|
-| Ensaio do fluxo IoT novo em produção (Wokwi ou emissor virtual) | Cria dispositivo e medições reais: depende de autorização |
-| Teste do app em aparelho ou emulador | Só testes automatizados e `expo-doctor`; o APK publicado ainda é o v1.0.1 |
+| Teste do app em aparelho físico e APK novo | Testado no emulador Android (seção 19); o APK publicado ainda é o v1.0.1, sem as mudanças de 03 e 04/12. Gerar um APK novo exige a conta Expo/EAS |
 | Teste em ESP32 físico | Não havia hardware |
 | Migrar o sketch Arduino (`firmware/esp32-ceos`) para a associação por código | Usa o fluxo manual antigo, cuja interface saiu |
 | Portal de configuração de Wi-Fi (SoftAP) e criptografia de flash | Recomendados no registro de decisão; exigem hardware para validar |
-| Lighthouse | Não executado; não há nota a informar |
+| Desempenho no celular (Lighthouse) | Página inicial 81 no celular: o bundle único tem 137 KiB de JS não usado. Dividir as rotas com `React.lazy` resolve; deixado para depois da apresentação |
+| Formato decimal nos resultados | Painel IoT usa vírgula (24,6 °C); resultados das calculadoras usam ponto (16.65 °C) |
+| Acesso do MCP ao MongoDB Atlas | Desativado na organização do Atlas; só um Organization Owner pode ativar |
 | 405 Method Not Allowed | Método não suportado numa rota existente ainda responde 404 |
 | Teste das páginas autenticadas com axe | O axe cobriu as 23 rotas públicas |
 | Revisão de fórmula de todas as calculadoras | Em 04/12 foram testadas entradas extremas em todos os domínios e corrigida a análise combinatória; as demais fórmulas não mudaram (258 testes da MathAPI) |
@@ -307,4 +308,36 @@ O app usa as cores do tema em 14 telas; 20 telas do export web idênticas pixel 
 | Integração local no navegador | Web + LoginAPI (Mongo em memória) + MathAPI: 17/17 (cadastro, 409, login, cookie HttpOnly, cálculo, histórico, IoT, envelopes 404/400, logout, sem rastreador, sem erro de JS) |
 
 Nenhum teste alterou dados de produção.
+
+## 19. Ensaio, celular, Lighthouse e exclusão de conta (04/12/2026, véspera)
+
+**Ensaio em produção** (autorizado), com a tela nova de associação e contas descartáveis, excluídas ao final.
+
+| Plano | Resultado |
+|---|---|
+| B: emissor virtual | 10 passos aprovados. TLS verificado; código → Continuar → Associar; medições no painel 4 a 8 s após o 202; READ_ONCE em 15 a 31 s; ponto de orvalho 16.65 °C; Desconectar recusa a credencial na hora; Remover deixa o aparelho como "Somente histórico" |
+| A: Wokwi | Aprovado do ▶ à remoção: Wi-Fi, NTP e TLS verificado; código cerca de 38 s após o ▶; medições 7 s após o 202; READ_ONCE em 43 s; 9.56 °C; credencial recusada após Desconectar |
+
+**App no emulador Android** (Expo Go, SDK 57, APIs de produção): início, login com senha errada ("E-mail ou senha
+inválidos."), login, Meu IoT com o aparelho e as 4 medições, cálculo (P(5) = 120), erro da API legível
+("O valor de 'n' deve ser no máximo 170 para o fatorial."), histórico e saída. Encontrado e corrigido: a calculadora
+pedia login a quem já estava logado (CeosApp [#14](https://github.com/RHU4N/CeosApp/pull/14)). Não houve teste em
+aparelho físico.
+
+**Lighthouse** (produção, Chromium):
+
+| Página | Celular (desempenho / acessibilidade / boas práticas / SEO) | Desktop |
+|---|---|---|
+| `/` | 81 / 100 / 96 / 100 | 99 / 100 / 96 / 100 |
+| `/matematica/funcao` | 95 / 100 / 96 / 100 | 100 / 100 / 96 / 100 |
+| `/iot` | 95 / 100 / 96 / 66 | 100 / 100 / 96 / 66 |
+| `/login` | 95 / 100 / 96 / 66 | 100 / 100 / 96 / 66 |
+
+SEO 66 em `/iot` e `/login` é intencional (`robots.txt` bloqueia páginas privadas). Boas práticas 96: sem source maps
+publicados (regra do projeto) e o 401 esperado de `/auth/me` para visitante.
+
+**Exclusão de conta (LGPD).** Ao preparar a limpeza do ensaio, verificou-se que excluir a conta só apagava o usuário e o
+histórico. Favoritos, funções personalizadas, dispositivos, medições, pedidos de leitura, notificações e associações
+ficavam órfãos. Corrigido em LoginAPICeos [#33](https://github.com/RHU4N/LoginAPICeos/pull/33), com teste de integração,
+e usado em produção para excluir as 4 contas do ensaio.
 
