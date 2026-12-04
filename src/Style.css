@@ -415,12 +415,3 @@ body.loading-global .btn {
   gap: var(--spacing-sm);
   margin-top: var(--spacing-lg);
 }
-
-/* Enquanto o código de uma página carrega (React.lazy): reserva espaço para o rodapé não pular. */
-.page-fallback {
-  min-height: 60vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
-}
