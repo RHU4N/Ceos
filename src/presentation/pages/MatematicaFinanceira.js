@@ -100,31 +100,31 @@ function MatematicaFinanceira() {
 			case 'variacao':
 				return (
 					<>
-						<input type="number" step="any" className="form-control mb-2" placeholder="p" value={inputs.p || ''} onChange={e => handleChange('p', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="v" value={inputs.v || ''} onChange={e => handleChange('v', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="p" aria-label="p: porcentagem" value={inputs.p || ''} onChange={e => handleChange('p', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="v" aria-label="v: valor" value={inputs.v || ''} onChange={e => handleChange('v', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'variacao-percentual':
 				return (
 					<>
-						<input type="number" step="any" className="form-control mb-2" placeholder="vi (valor inicial)" value={inputs.vi || ''} onChange={e => handleChange('vi', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="vf (valor final)" value={inputs.vf || ''} onChange={e => handleChange('vf', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="vi (valor inicial)" aria-label="vi: valor inicial" value={inputs.vi || ''} onChange={e => handleChange('vi', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="vf (valor final)" aria-label="vf: valor final" value={inputs.vf || ''} onChange={e => handleChange('vf', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'juros-simples':
 				return (
 					<>
-						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="n (períodos)" value={inputs.n || ''} onChange={e => handleChange('n', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" aria-label="c: capital" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" aria-label="i: taxa de juros (%)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="n (períodos)" aria-label="n: número de períodos" value={inputs.n || ''} onChange={e => handleChange('n', e.target.value)} required disabled={loading} />
 					</>
 				);
 			case 'juros-compostos':
 				return (
 					<>
-						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
-						<input type="number" step="any" className="form-control mb-2" placeholder="t (períodos)" value={inputs.t || ''} onChange={e => handleChange('t', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="c (capital)" aria-label="c: capital" value={inputs.c || ''} onChange={e => handleChange('c', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="i (taxa)" aria-label="i: taxa de juros (%)" value={inputs.i || ''} onChange={e => handleChange('i', e.target.value)} required disabled={loading} />
+						<input type="number" step="any" className="form-control mb-2" placeholder="t (períodos)" aria-label="t: número de períodos" value={inputs.t || ''} onChange={e => handleChange('t', e.target.value)} required disabled={loading} />
 					</>
 				);
 			default:
@@ -203,7 +203,7 @@ function MatematicaFinanceira() {
 
 							<div className="d-flex justify-content-center">
 								<button type="button" className="btn btn-secondary mt-3" onClick={handleClear} style={{ width: 140 }}>
-									<FaWandMagicSparkles style={{ fontSize: 22, color: 'var(--color-magic)' }} /> <span style={{ fontSize: 15 }}>Limpar</span>
+									<FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: 'var(--color-magic)' }} /> <span style={{ fontSize: 15 }}>Limpar</span>
 								</button>
 							</div>
 

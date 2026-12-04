@@ -22,6 +22,7 @@ function FavoriteButton({
   const [showAuthNotice, setShowAuthNotice] = useState(false);
 
   const favorited = Boolean(user && isFavorited(resourceId, resourceType));
+  const label = busy ? 'Salvando...' : favorited ? 'Favoritado' : 'Favoritar';
 
   const handleClick = async (e) => {
     e.preventDefault();
@@ -73,6 +74,7 @@ function FavoriteButton({
         onClick={handleClick}
         disabled={busy}
         aria-pressed={favorited}
+        aria-label={nome ? `${label}: ${nome}` : undefined}
         title={
           !user
             ? 'Entre na sua conta para favoritar'
@@ -82,7 +84,7 @@ function FavoriteButton({
         }
       >
         {favorited ? <FaStar aria-hidden="true" /> : <FaRegStar aria-hidden="true" />}
-        <span>{busy ? 'Salvando...' : favorited ? 'Favoritado' : 'Favoritar'}</span>
+        <span>{label}</span>
       </button>
       {notice && (
         <small className="text-muted text-center" role="status">

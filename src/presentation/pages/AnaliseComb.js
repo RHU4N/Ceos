@@ -247,7 +247,7 @@ function AnaliseComb() {
                   width: '120px'
                 }}
               >
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15 }}>Limpar</span>
               </button>
             </div>

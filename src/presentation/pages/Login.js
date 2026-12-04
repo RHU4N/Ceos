@@ -63,7 +63,7 @@ const Login = () => {
               E-mail
             </label>
             <div className="input-group mb-2">
-              <span className="input-group-text bg-light">
+              <span className="input-group-text bg-light" aria-hidden="true">
                 <FaEnvelope />
               </span>
               <input

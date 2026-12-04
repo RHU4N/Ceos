@@ -796,7 +796,7 @@ function Termoquimica() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3" onClick={handleClear} disabled={loading}>
-                <FaTemperatureHigh style={{ fontSize: 18, color: '#ff7a45' }} />
+                <FaTemperatureHigh aria-hidden="true" style={{ fontSize: 18, color: '#ff7a45' }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

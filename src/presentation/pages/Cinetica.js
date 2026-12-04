@@ -169,31 +169,31 @@ function Cinetica() {
             {/* Inputs: render a set of common inputs; many actions reuse these names */}
             <div className="row g-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="s0" value={s0} onChange={e => setS0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="s0" aria-label="s0: posição inicial (m)" value={s0} onChange={e => setS0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="sf / s" value={sf} onChange={e => setSf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="sf / s" aria-label="sf / s: posição final ou deslocamento (m)" value={sf} onChange={e => setSf(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="t0" value={t0} onChange={e => setT0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="t0" aria-label="t0: tempo inicial (s)" value={t0} onChange={e => setT0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="tf / t" value={tf} onChange={e => setTf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="tf / t" aria-label="tf / t: tempo final ou intervalo (s)" value={tf} onChange={e => setTf(e.target.value)} disabled={loading} />
               </div>
             </div>
 
             <div className="row g-2 mt-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="v0" value={v0} onChange={e => setV0(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="v0" aria-label="v0: velocidade inicial (m/s)" value={v0} onChange={e => setV0(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="vf" value={vf} onChange={e => setVf(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="vf" aria-label="vf: velocidade final (m/s)" value={vf} onChange={e => setVf(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="v / ω" value={v} onChange={e => setV(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="v / ω" aria-label="v / ω: velocidade ou velocidade angular" value={v} onChange={e => setV(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="a / raio / angulo" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="a / raio / angulo" aria-label="a / raio / ângulo: aceleração, raio ou ângulo" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
               </div>
             </div>
 
@@ -201,7 +201,7 @@ function Cinetica() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear}> 
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

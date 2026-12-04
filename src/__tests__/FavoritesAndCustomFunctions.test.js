@@ -76,7 +76,7 @@ describe('Favorites and Custom Functions', () => {
       </MemoryRouter>
     );
 
-    const btn = await screen.findByRole('button', { name: 'Favoritar' });
+    const btn = await screen.findByRole('button', { name: 'Favoritar: Estequiometria' });
     fireEvent.click(btn);
 
     await waitFor(() =>
@@ -87,11 +87,11 @@ describe('Favorites and Custom Functions', () => {
         descricao: 'Balanceamento',
       })
     );
-    expect(await screen.findByRole('button', { name: 'Favoritado' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Favoritado: Estequiometria' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Favoritado' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Favoritado: Estequiometria' }));
     await waitFor(() => expect(favoritesClient.removeFavorite).toHaveBeenCalledWith('fav-1'));
-    expect(await screen.findByRole('button', { name: 'Favoritar' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Favoritar: Estequiometria' })).toBeInTheDocument();
 
     // Unauthenticated click warns cleanly without calling API
     mockUser = null;
@@ -103,8 +103,7 @@ describe('Favorites and Custom Functions', () => {
       </MemoryRouter>
     );
 
-    const guestBtns = screen.getAllByRole('button', { name: 'Favoritar' });
-    fireEvent.click(guestBtns[guestBtns.length - 1]);
+    fireEvent.click(screen.getByRole('button', { name: 'Favoritar: Função' }));
     expect(await screen.findByText(/Entre na sua conta para salvar favoritos\./)).toBeInTheDocument();
   });
 
@@ -141,12 +140,11 @@ describe('Favorites and Custom Functions', () => {
     expect(await screen.findByText('Ponto de Orvalho')).toBeInTheDocument();
     expect(screen.getByText('Minha Energia')).toBeInTheDocument();
 
-    const removeButtons = screen.getAllByRole('button', { name: 'Remover' });
-    fireEvent.click(removeButtons[1]);
+    fireEvent.click(screen.getByRole('button', { name: 'Remover Minha Energia dos favoritos' }));
     await waitFor(() => expect(favoritesClient.removeFavorite).toHaveBeenCalledWith('fav-fn'));
     await waitFor(() => expect(screen.queryByText('Minha Energia')).not.toBeInTheDocument());
 
-    fireEvent.click(screen.getByRole('button', { name: 'Abrir' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Abrir Ponto de Orvalho' }));
     expect(await screen.findByText('Página Ponto de Orvalho')).toBeInTheDocument();
   });
 
@@ -217,7 +215,7 @@ describe('Favorites and Custom Functions', () => {
     expect(await screen.findByText('Energia Cinética')).toBeInTheDocument();
 
     // Edit
-    fireEvent.click(screen.getByRole('button', { name: 'Editar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Editar Energia Cinética' }));
     fireEvent.change(screen.getByLabelText('Nome'), { target: { value: 'Energia Cinética Atualizada' } });
     fireEvent.click(screen.getByRole('button', { name: 'Atualizar função' }));
 
@@ -227,7 +225,7 @@ describe('Favorites and Custom Functions', () => {
     expect(await screen.findByText('Energia Cinética Atualizada')).toBeInTheDocument();
 
     // Execute
-    fireEvent.click(screen.getByRole('button', { name: 'Executar' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Executar Energia Cinética Atualizada' }));
     const execForm = screen.getByRole('form', { name: 'Executar função personalizada' });
     fireEvent.change(within(execForm).getByLabelText(/^m\b/), { target: { value: '2' } });
     fireEvent.change(within(execForm).getByLabelText(/^v\b/), { target: { value: '5' } });
@@ -245,7 +243,7 @@ describe('Favorites and Custom Functions', () => {
     );
 
     // Delete
-    fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir Energia Cinética Atualizada' }));
     await waitFor(() => expect(customFunctionsClient.deleteCustomFunction).toHaveBeenCalledWith('fn-1'));
     await waitFor(() =>
       expect(screen.queryByText('Energia Cinética Atualizada')).not.toBeInTheDocument()

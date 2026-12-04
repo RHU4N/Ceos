@@ -120,6 +120,7 @@ function Favoritos() {
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-primary d-inline-flex align-items-center gap-1"
+                          aria-label={`Abrir ${fav.nome}`}
                           onClick={() => {
                             speak(`Abrindo ${fav.nome}`);
                             navigate(targetRoute);
@@ -131,6 +132,7 @@ function Favoritos() {
                         <button
                           type="button"
                           className="btn btn-sm btn-outline-danger d-inline-flex align-items-center gap-1"
+                          aria-label={`Remover ${fav.nome} dos favoritos`}
                           onClick={async () => {
                             await removeFavoriteById(fav.id);
                             speak('Favorito removido');

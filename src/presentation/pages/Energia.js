@@ -153,28 +153,28 @@ function Energia() {
 
             <div className="row g-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="força / trabalho" value={forca} onChange={e => setForca(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="força / trabalho" aria-label="força / trabalho" value={forca} onChange={e => setForca(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="deslocamento / tempo / altura" value={desloc} onChange={e => setDesloc(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="deslocamento / tempo / altura" aria-label="deslocamento / tempo / altura" value={desloc} onChange={e => setDesloc(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="massa" value={massa} onChange={e => setMassa(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="massa" aria-label="massa (kg)" value={massa} onChange={e => setMassa(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="velocidade" value={vel} onChange={e => setVel(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="velocidade" aria-label="velocidade (m/s)" value={vel} onChange={e => setVel(e.target.value)} disabled={loading} />
               </div>
             </div>
 
             <div className="row g-2 mt-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" aria-label="g: aceleração da gravidade (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" aria-label="k: constante elástica (N/m)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="x (altura / deformação)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="x (altura / deformação)" aria-label="x: altura ou deformação (m)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
               </div>
             </div>
 
@@ -182,7 +182,7 @@ function Energia() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear}>
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>
