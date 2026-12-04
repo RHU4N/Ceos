@@ -49,7 +49,7 @@ export default function IoTNotifications() {
             </Link>
           </p>
           {!n.readAt && (
-            <button onClick={() => read(n)}>Marcar como lida</button>
+            <button aria-label={`Marcar como lida: ${n.title}`} onClick={() => read(n)}>Marcar como lida</button>
           )}
         </article>
       ))}

@@ -271,7 +271,7 @@ function Solucoes() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear} disabled={loading}>
-                <FaWandMagicSparkles style={{ fontSize: 18, color: "#6b5cff" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 18, color: "#6b5cff" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

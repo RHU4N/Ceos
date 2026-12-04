@@ -127,10 +127,10 @@ function Concentracao() {
             {action === 'molaridade' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="moles" value={moles} onChange={e => setMoles(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="moles" aria-label="moles do soluto (mol)" value={moles} onChange={e => setMoles(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="volume (L)" aria-label="volume da solução (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
@@ -138,10 +138,10 @@ function Concentracao() {
             {action === 'normalidade' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="equivalentes" value={equivalentes} onChange={e => setEquivalentes(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="equivalentes" aria-label="equivalentes-grama do soluto" value={equivalentes} onChange={e => setEquivalentes(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="volume (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="volume (L)" aria-label="volume da solução (L)" value={volume} onChange={e => setVolume(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
@@ -149,10 +149,10 @@ function Concentracao() {
             {action === 'percentual' && (
               <div className="row g-2">
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="massa soluto (g)" value={massaSoluto} onChange={e => setMassaSoluto(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="massa soluto (g)" aria-label="massa do soluto (g)" value={massaSoluto} onChange={e => setMassaSoluto(e.target.value)} disabled={loading} />
                 </div>
                 <div className="col">
-                  <input type="number" step="any" className="form-control" placeholder="massa solução (g)" value={massaSolucao} onChange={e => setMassaSolucao(e.target.value)} disabled={loading} />
+                  <input type="number" step="any" className="form-control" placeholder="massa solução (g)" aria-label="massa da solução (g)" value={massaSolucao} onChange={e => setMassaSolucao(e.target.value)} disabled={loading} />
                 </div>
               </div>
             )}
@@ -161,7 +161,7 @@ function Concentracao() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear}>
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

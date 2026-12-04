@@ -296,6 +296,7 @@ export default function IoTDashboard() {
                 </details>
                 <div className="iot-actions">
                   <button
+                    aria-label={`Abrir painel de ${d.nome}`}
                     onClick={() => {
                       setDeviceId(d.deviceId);
                       setParams({ tab: "dashboard" });
@@ -304,10 +305,10 @@ export default function IoTDashboard() {
                     Abrir painel
                   </button>
                   {d.status === "ACTIVE" && (
-                    <button onClick={() => action("revoke", d.deviceId)}>Desconectar</button>
+                    <button aria-label={`Desconectar ${d.nome}`} onClick={() => action("revoke", d.deviceId)}>Desconectar</button>
                   )}
                   {!d.legacy && !d.historyOnly && (
-                    <button onClick={() => action("unlink", d.deviceId)}>Remover</button>
+                    <button aria-label={`Remover ${d.nome}`} onClick={() => action("unlink", d.deviceId)}>Remover</button>
                   )}
                 </div>
               </article>
@@ -519,12 +520,13 @@ export default function IoTDashboard() {
               </p>
               {r.errorCode && <p>{requestError(r.errorCode)} <small>Código: {r.errorCode}</small></p>}
               {r.status === "COMPLETED" && (
-                <button onClick={() => openEvent(r.resultEventId)}>
+                <button aria-label={`Ver resultado da solicitação de ${date(r.createdAt)}`} onClick={() => openEvent(r.resultEventId)}>
                   Ver resultado
                 </button>
               )}
               {pending.includes(r.status) && (
                 <button
+                  aria-label={`Cancelar solicitação de ${date(r.createdAt)}`}
                   onClick={async () => {
                     try {
                       await iotApi.post(
@@ -545,6 +547,7 @@ export default function IoTDashboard() {
           <button
             disabled={requestPage === 1}
             onClick={() => setRequestPage(requestPage - 1)}
+            aria-label="Anterior: página de solicitações"
           >
             Anterior
           </button>{" "}
@@ -552,6 +555,7 @@ export default function IoTDashboard() {
           <button
             disabled={requestPage >= requestPages}
             onClick={() => setRequestPage(requestPage + 1)}
+            aria-label="Próxima: página de solicitações"
           >
             Próxima
           </button>

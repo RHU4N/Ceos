@@ -752,6 +752,7 @@ function FuncoesPersonalizadas() {
                           type="button"
                           className="ceos-chip-btn"
                           onClick={() => openExecutionPanel(fn)}
+                          aria-label={`Executar ${fn.nome}`}
                         >
                           Executar
                         </button>
@@ -759,6 +760,7 @@ function FuncoesPersonalizadas() {
                           type="button"
                           className="ceos-chip-btn"
                           onClick={() => handleStartEdit(fn)}
+                          aria-label={`Editar ${fn.nome}`}
                         >
                           Editar
                         </button>
@@ -766,6 +768,7 @@ function FuncoesPersonalizadas() {
                           type="button"
                           className="ceos-chip-btn ceos-chip-btn--danger"
                           onClick={() => handleDeleteFunction(fn)}
+                          aria-label={`Excluir ${fn.nome}`}
                         >
                           Excluir
                         </button>

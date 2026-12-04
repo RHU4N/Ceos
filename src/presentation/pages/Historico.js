@@ -360,13 +360,13 @@ function Historico() {
                       {dateText && <div className="text-muted small mt-1">{dateText}</div>}
                     </div>
                     <div className="historico-item-actions">
-                      <button type="button" className="btn btn-sm historico-btn historico-copy" title="Copiar valores e resultado" aria-label="Copiar valores e resultado" onClick={() => copyCard(item)}>
+                      <button type="button" className="btn btn-sm historico-btn historico-copy" title="Copiar valores e resultado" aria-label={`Copiar valores e resultado: ${item.tipo}`} onClick={() => copyCard(item)}>
                         <FaClipboard aria-hidden="true" />
                       </button>
-                      <button type="button" className="btn btn-sm historico-btn historico-open" title="Abrir (duplo clique também funciona)" aria-label="Abrir calculadora com estes valores" onClick={() => handleOpen(item)} onDoubleClick={() => handleOpen(item)}>
+                      <button type="button" className="btn btn-sm historico-btn historico-open" title="Abrir (duplo clique também funciona)" aria-label={`Abrir calculadora com estes valores: ${item.tipo}`} onClick={() => handleOpen(item)} onDoubleClick={() => handleOpen(item)}>
                         <FaExternalLinkAlt aria-hidden="true" />
                       </button>
-                      <button type="button" className="btn btn-sm historico-btn historico-delete" title="Remover" aria-label="Remover item do histórico" onClick={() => handleDelete(id)} disabled={busy}>
+                      <button type="button" className="btn btn-sm historico-btn historico-delete" title="Remover" aria-label={`Remover do histórico: ${item.tipo}${dateText ? `, ${dateText}` : ''}`} onClick={() => handleDelete(id)} disabled={busy}>
                         <FaTrash aria-hidden="true" />
                       </button>
                       {copiedId && copiedId === (item._id || item.id || item._key) && (

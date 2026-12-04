@@ -36,7 +36,7 @@ export default function IoTHistory({ device, rows, pagination, onPage, onOpen })
                   </td>
                   <td>
                     {m.metadata?.eventId ? (
-                      <button onClick={() => onOpen(m.metadata.eventId)}>
+                      <button aria-label={`Abrir leitura: ${sensorLabel(device, m)}, ${date(m.timestamp)}`} onClick={() => onOpen(m.metadata.eventId)}>
                         Abrir leitura
                       </button>
                     ) : (

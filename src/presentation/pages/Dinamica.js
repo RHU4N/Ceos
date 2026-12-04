@@ -149,28 +149,28 @@ function Dinamica() {
 
             <div className="row g-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="massa (kg)" value={m} onChange={e => setM(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="massa (kg)" aria-label="massa (kg)" value={m} onChange={e => setM(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" aria-label="g: aceleração da gravidade (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="μ (coef. atrito)" value={mu} onChange={e => setMu(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="μ (coef. atrito)" aria-label="μ: coeficiente de atrito" value={mu} onChange={e => setMu(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="N (força normal)" value={N} onChange={e => setN(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="N (força normal)" aria-label="N: força normal (N)" value={N} onChange={e => setN(e.target.value)} disabled={loading} />
               </div>
             </div>
 
             <div className="row g-2 mt-2">
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="a (aceleração)" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="a (aceleração)" aria-label="a: aceleração (m/s²)" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" aria-label="k: constante elástica (N/m)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
               </div>
               <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="x (deformação)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
+                <input type="number" step="any" className="form-control" placeholder="x (deformação)" aria-label="x: deformação (m)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
               </div>
             </div>
 
@@ -178,7 +178,7 @@ function Dinamica() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear}>
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
+                <FaWandMagicSparkles aria-hidden="true" style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

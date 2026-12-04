@@ -448,7 +448,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
           onClick={handleDelete}
           disabled={loading}
         >
-          <FaTrash style={{ marginRight: 8, fontSize: 18 }} />
+          <FaTrash aria-hidden="true" style={{ marginRight: 8, fontSize: 18 }} />
           Excluir conta
         </button>
       </div>
