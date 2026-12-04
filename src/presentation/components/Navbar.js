@@ -178,7 +178,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
           maxHeight: "90vh",
           position: "relative",
           borderRadius: 18,
-          border: "2px solid #0b5ed7",
+          border: "2px solid var(--color-primary)",
           boxShadow: "0 4px 32px rgba(11, 94, 215, 0.2)",
           background: "#fafdff",
           overflowY: "auto",
@@ -200,7 +200,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
             background: "none",
             fontSize: 28,
             lineHeight: 1,
-            color: "#0b5ed7",
+            color: "var(--color-primary)",
             cursor: "pointer",
             fontWeight: 700,
             transition: "color 0.2s",
@@ -216,7 +216,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
         <h2
           id="edit-profile-modal-title"
           className="h5 fw-bold mb-2 text-center"
-          style={{ color: "#1565c0" }}
+          style={{ color: "var(--color-secondary)" }}
         >
           Editar perfil
         </h2>
@@ -249,7 +249,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
             htmlFor="edit-profile-nome"
             className="form-label fw-bold mt-2"
             style={{
-              color: "#222",
+              color: "var(--color-text)",
               fontFamily: "Montserrat, Arial, sans-serif",
               fontWeight: 600,
               fontSize: "1rem",
@@ -280,7 +280,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
             htmlFor="edit-profile-email"
             className="form-label fw-bold"
             style={{
-              color: "#222",
+              color: "var(--color-text)",
               fontFamily: "Montserrat, Arial, sans-serif",
               fontWeight: 600,
               fontSize: "1rem",
@@ -312,7 +312,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
             htmlFor="edit-profile-telefone"
             className="form-label fw-bold"
             style={{
-              color: "#222",
+              color: "var(--color-text)",
               fontFamily: "Montserrat, Arial, sans-serif",
               fontWeight: 600,
               fontSize: "1rem",
@@ -343,7 +343,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
             htmlFor="edit-profile-nova-senha"
             className="form-label fw-bold"
             style={{
-              color: "#222",
+              color: "var(--color-text)",
               fontFamily: "Montserrat, Arial, sans-serif",
               fontWeight: 600,
               fontSize: "1rem",
@@ -376,14 +376,14 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
                 htmlFor="edit-profile-senha-atual"
                 className="form-label fw-bold"
                 style={{
-                  color: "#222",
+                  color: "var(--color-text)",
                   fontFamily: "Montserrat, Arial, sans-serif",
                   fontWeight: 600,
                   fontSize: "1rem",
                   letterSpacing: 0.5,
                 }}
               >
-                Senha atual <span style={{ color: "#c82333" }}>*</span>
+                Senha atual <span style={{ color: "var(--color-danger)" }}>*</span>
               </label>
               <div className="input-group mb-2">
                 <span className="input-group-text bg-light" aria-hidden="true">
@@ -405,7 +405,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
                 />
               </div>
               <label htmlFor="edit-profile-confirma-senha" className="form-label fw-bold">
-                Confirmar nova senha <span style={{ color: "#c82333" }}>*</span>
+                Confirmar nova senha <span style={{ color: "var(--color-danger)" }}>*</span>
               </label>
               <div className="input-group mb-2">
                 <span className="input-group-text bg-light" aria-hidden="true"><FaLock /></span>
@@ -878,7 +878,7 @@ function Navbar() {
                 aria-hidden="true"
                 style={{
                   fontSize: 20,
-                  color: "#0d47a1",
+                  color: "var(--color-footer-dark)",
                   background: "#e9f2ff",
                   borderRadius: "50%",
                   padding: 3,

@@ -32,7 +32,6 @@ import FuncoesPersonalizadas from './presentation/pages/FuncoesPersonalizadas';
 import CatalogoCalculadoras from './presentation/pages/CatalogoCalculadoras';
 import NotFound from './presentation/pages/NotFound';
 import RouteTitle from './presentation/components/RouteTitle';
-// import Feedback from './presentation/pages/Feedback';
 import { AuthProvider } from './presentation/context/AuthContext';
 import { FavoritesProvider } from './presentation/context/FavoritesContext';
 import { LoadingProvider } from './presentation/context/LoadingContext';
@@ -77,7 +76,6 @@ function App() {
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
                 <Route path="/forgot-password" element={<ForgotPassword />} />
-                {/* <Route path="/feedback" element={<Feedback />} /> */}
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>

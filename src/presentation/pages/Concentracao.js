@@ -161,7 +161,7 @@ function Concentracao() {
 
             <div className="d-flex justify-content-center">
               <button type="button" className="btn btn-secondary mt-3 ms-2" onClick={handleClear}>
-                <FaWandMagicSparkles style={{ fontSize: 22, color: "#a883ee" }} />
+                <FaWandMagicSparkles style={{ fontSize: 22, color: "var(--color-magic)" }} />
                 <span style={{ fontSize: 15, marginLeft: 8 }}>Limpar</span>
               </button>
             </div>

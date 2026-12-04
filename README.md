@@ -148,7 +148,6 @@ foram substituídas pela Azure e não são mais usadas.
 
 - A recuperação de senha por e-mail não está disponível, porque a LoginAPICeos não tem essa rota. A troca de
   senha é feita em **Editar perfil**, após o login.
-- A página usa o Microsoft Clarity (analytics de terceiros).
 - O Create React App não recebe mais atualizações do mantenedor; migrar o build (por exemplo, para Vite) é uma
   evolução futura.
 

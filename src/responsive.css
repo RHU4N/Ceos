@@ -75,7 +75,7 @@ button, .btn, .tool, .op-card .btn-primary, input[type="text"], .form-control {
 .hamburger-inner::after {
   width: 28px;
   height: 3px;
-  background-color: var(--color-light, #fff);
+  background-color: var(--color-light, var(--color-white));
   border-radius: 3px;
   position: absolute;
   left: 0;

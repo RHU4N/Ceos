@@ -203,7 +203,7 @@ function MatematicaFinanceira() {
 
 							<div className="d-flex justify-content-center">
 								<button type="button" className="btn btn-secondary mt-3" onClick={handleClear} style={{ width: 140 }}>
-									<FaWandMagicSparkles style={{ fontSize: 22, color: '#a883ee' }} /> <span style={{ fontSize: 15 }}>Limpar</span>
+									<FaWandMagicSparkles style={{ fontSize: 22, color: 'var(--color-magic)' }} /> <span style={{ fontSize: 15 }}>Limpar</span>
 								</button>
 							</div>
 

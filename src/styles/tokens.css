@@ -18,6 +18,20 @@
   --color-purple: #662d91;
   --color-purple-light: #7936c9;
   --color-highlight: #ffe066;
+  --color-navy: #08306b;
+  --color-violet: #b833ff;
+  --color-indigo: #5b35e5;
+  --color-indigo-dark: #4320c4;
+  --color-ink: #1f1638;
+
+  /* Cores das áreas e dos destaques das calculadoras */
+  --color-orange: #ff6600;
+  --color-orange-dark: #d45500;
+  --color-yellow: #ffcc00;
+  --color-green: #00c672;
+  --color-green-dark: #008c52;
+  --color-mint: #66ffb3;
+  --color-magic: #a883ee; /* ícone "Limpar" das calculadoras */
 
   /* Neutral */
   --color-white: #ffffff;
@@ -27,6 +41,12 @@
   --color-surface-muted: #f4f7fb;
   --color-border: #dbe5ef;
   --color-border-strong: #a9bbce;
+  --color-gray-50: #f8f9fa;
+  --color-gray-200: #dddddd;
+  --color-gray-700: #444444;
+  --color-slate-50: #f8fafc;
+  --color-slate-300: #cbd5e1;
+  --color-slate-900: #0f172a;
 
   /* Feedback (texto escuro sobre fundo claro; nunca só a cor transmite o estado) */
   --color-success: #007a47;
@@ -37,12 +57,18 @@
   --color-error: #b02a37;
   --color-error-bg: #fdecea;
   --color-error-text: #9b2c1f;
+  --color-danger: #c82333;
+  --color-danger-dark: #a71d2a;
+  --color-error-border: #f5c2c7;
+  --color-warning-dark: #92400e;
   --color-info-bg: #eef2f6;
   --color-info-text: #33475b;
 
   /* Typography */
   --font-family-base: Arial, sans-serif;
   --font-family-mono: ui-monospace, Consolas, "Courier New", monospace;
+  --font-family-serif: "Times New Roman", Times, serif;
+  --font-family-ui: "Segoe UI", Arial, sans-serif;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
@@ -59,10 +85,13 @@
   --content-max-width: 1240px;
   --touch-target: 44px; /* WCAG 2.5.8: alvos de toque confortáveis */
 
+  --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
   --radius-lg: 12px;
   --radius-pill: 999px;
+  --radius-control: 10px;
+  --radius-xl: 28px;
 
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 16px rgba(24, 52, 82, 0.08);
@@ -79,6 +108,7 @@
   /* Motion */
   --duration-fast: 150ms;
   --duration-base: 250ms;
+  --duration-slow: 300ms;
 
   /* Bootstrap: alinha os componentes da biblioteca à paleta do CEOS */
   --bs-primary: var(--color-primary);
@@ -106,6 +136,7 @@
   :root {
     --duration-fast: 0ms;
     --duration-base: 0ms;
+    --duration-slow: 0ms;
   }
 }
 

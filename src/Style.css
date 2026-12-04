@@ -33,7 +33,7 @@ li {
     margin: 10px 0;
     padding: 10px;
     border-radius: 50px;
-    transition: background 0.3s;
+    transition: background var(--duration-slow);
 }
 
 li:hover {
@@ -44,12 +44,12 @@ li:hover {
 /* Botão padrão global */
 button {
     background: var(--color-primary);
-    color: #fff;
+    color: var(--color-white);
     border: none;
     padding: 10px;
     border-radius: 5px;
     cursor: pointer;
-    transition: background 0.3s;
+    transition: background var(--duration-slow);
 }
 
 button:hover {
@@ -80,7 +80,7 @@ form input:focus {
 }
 
 code {
-    color: var(--bs-code-color, #9e1c5b);
+    color: var(--bs-code-color);
 }
 
 :focus-visible,
@@ -88,7 +88,7 @@ code {
 .btn-link:focus-visible,
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid #0b5ed7 !important;
+    outline: 3px solid var(--color-primary) !important;
     outline-offset: 2px !important;
 }
 
@@ -96,31 +96,31 @@ header.navbar :focus-visible,
 header.navbar .btn:focus-visible,
 header.navbar button:focus-visible,
 header.navbar a:focus-visible {
-    outline: 3px solid #ffe066 !important;
+    outline: 3px solid var(--color-highlight) !important;
     outline-offset: 2px !important;
 }
 
 .btn-primary {
-    --bs-btn-bg: #0b5ed7;
-    --bs-btn-border-color: #0b5ed7;
-    --bs-btn-hover-bg: #084298;
-    --bs-btn-hover-border-color: #084298;
-    --bs-btn-active-bg: #084298;
-    --bs-btn-active-border-color: #084298;
+    --bs-btn-bg: var(--color-primary);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-bg: var(--color-primary-dark);
+    --bs-btn-hover-border-color: var(--color-primary-dark);
+    --bs-btn-active-bg: var(--color-primary-dark);
+    --bs-btn-active-border-color: var(--color-primary-dark);
 }
 
 .btn-danger {
-    --bs-btn-bg: #c82333;
-    --bs-btn-border-color: #c82333;
-    --bs-btn-hover-bg: #a71d2a;
-    --bs-btn-hover-border-color: #a71d2a;
-    --bs-btn-active-bg: #a71d2a;
-    --bs-btn-active-border-color: #a71d2a;
+    --bs-btn-bg: var(--color-danger);
+    --bs-btn-border-color: var(--color-danger);
+    --bs-btn-hover-bg: var(--color-danger-dark);
+    --bs-btn-hover-border-color: var(--color-danger-dark);
+    --bs-btn-active-bg: var(--color-danger-dark);
+    --bs-btn-active-border-color: var(--color-danger-dark);
 }
 
 .text-bg-primary {
-    background-color: #0b5ed7 !important;
-    color: #ffffff !important;
+    background-color: var(--color-primary) !important;
+    color: var(--color-white) !important;
 }
 
 .alert-info a,
@@ -144,14 +144,14 @@ header.navbar a:focus-visible {
 
 .navbar .dropdown {
     text-decoration: none;
-    color: #ffffff;
+    color: var(--color-white);
     font-weight: bold;
 }
 
 /* Logo "Céos" alinhado à esquerda */
 .navbar .logo {
   font-size: clamp(1rem, 2.6vw, 1.8rem);
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--font-family-serif);
   font-weight: bold;
 }
 
@@ -172,7 +172,7 @@ header.navbar a:focus-visible {
 /* Estilo dos links do menu */
 .menu a {
     text-decoration: none;
-    color: #ffffff;
+    color: var(--color-white);
     font-weight: bold;
     display: block;
 }
@@ -188,14 +188,14 @@ header.navbar a:focus-visible {
     list-style: none;
     padding: 8px;
     margin: 0;
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.16);
     min-width: 170px;
     z-index: 1100;
 }
 
 .submenu a {
-    color: #222222;
+    color: var(--color-text);
     padding: 10px;
     display: block;
     text-align: left;
@@ -224,18 +224,18 @@ header.navbar a:focus-visible {
 }
 
 .btn-light {
-    background: #ffffff;
-    color: #0d47a1;
+    background: var(--color-white);
+    color: var(--color-footer-dark);
 }
 
 .btn-light:hover {
-    background: #0d47a1;
-    color: #ffffff;
+    background: var(--color-footer-dark);
+    color: var(--color-white);
 }
 
 .btn-dark {
     background: var(--color-purple-bg);
-    color: #ffffff;
+    color: var(--color-white);
 }
 
 .btn-dark:hover {
@@ -247,7 +247,7 @@ header.navbar a:focus-visible {
    Rodapé (Footer)
    ========================== */
 .footer {
-    background: #f8f9fa;
+    background: var(--color-gray-50);
     color: #333333;
     text-align: center;
     padding: 16px 12px;
@@ -348,7 +348,7 @@ main {
   .container,
   .container2 {
     margin: 8px auto;
-    border-radius: 4px;
+    border-radius: var(--radius-xs);
     box-shadow: none;
     padding: 8px;
   }

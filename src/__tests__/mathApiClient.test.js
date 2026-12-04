@@ -24,14 +24,15 @@ describe('mathApiClient error messages', () => {
     });
   });
 
-  test('falls back to the original message when the body has no error text', () => {
+  test('sem mensagem da API, 5xx vira frase clara (não "Request failed with status code 502")', () => {
     const axiosError = new Error('Request failed with status code 502');
     axiosError.response = { status: 502, data: '<html>Bad Gateway</html>' };
-    expect(toMathApiError(axiosError).message).toBe('Request failed with status code 502');
+    const friendly = toMathApiError(axiosError);
+    expect(friendly.message).toBe('O serviço está indisponível no momento. Tente novamente em instantes.');
+    expect(friendly.status).toBe(502);
   });
 
-  test('keeps network errors (no response) as they are', () => {
-    const networkError = new Error('Network Error');
-    expect(toMathApiError(networkError)).toBe(networkError);
+  test('erro de rede (sem resposta) vira frase clara', () => {
+    expect(toMathApiError(new Error('Network Error')).message).toBe('Não foi possível conectar. Verifique sua internet e tente novamente.');
   });
 });

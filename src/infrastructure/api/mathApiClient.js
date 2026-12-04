@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getApiError } from "./mathApiResponse";
+import { httpErrorMessage } from "./httpErrorMessage";
 
 /**
  * O axios rejeita respostas 4xx/5xx antes que as páginas leiam o corpo; sem esta conversão a tela mostrava
@@ -7,10 +7,10 @@ import { getApiError } from "./mathApiResponse";
  * diferente de zero."). A resposta original continua disponível em `error.response`.
  */
 export function toMathApiError(error) {
-  if (!error?.response) return error;
-  const friendly = new Error(getApiError(error.response, error.message));
-  friendly.response = error.response;
-  friendly.status = error.response.status;
+  // Sem resposta (rede/tempo esgotado) também vira mensagem clara, não "Network Error".
+  const friendly = new Error(httpErrorMessage(error));
+  friendly.response = error?.response;
+  friendly.status = error?.response?.status;
   return friendly;
 }
 
