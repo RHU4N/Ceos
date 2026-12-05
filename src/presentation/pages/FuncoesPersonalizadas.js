@@ -13,6 +13,7 @@ import {
 import { saveHistorico } from '../../infrastructure/api/historicoClient';
 import { speak } from '../../hooks/useTTS';
 import FavoriteButton from '../components/FavoriteButton';
+import { formatResult } from '../../domain/formatResult';
 import './Style.css';
 
 const CATEGORIES = [
@@ -422,7 +423,8 @@ function FuncoesPersonalizadas() {
               <h1 className="h2 mb-3">Funções Personalizadas</h1>
               <div className="alert alert-info">
                 Entre na sua conta para criar, validar, favoritar e executar suas próprias fórmulas.{' '}
-                <Link to="/login" className="fw-bold">Ir para Login</Link>
+                <Link to="/login" className="fw-bold">Entrar</Link> ou{' '}
+                <Link to="/register" className="fw-bold">criar uma conta grátis</Link>
               </div>
             </div>
           </div>
@@ -695,7 +697,7 @@ function FuncoesPersonalizadas() {
                     </div>
                     {execResult.substituicao && (
                       <div className="small">
-                        <strong>Substituição:</strong> <code>{execResult.substituicao}</code>
+                        <strong>Substituição:</strong> <code>{formatResult(execResult.substituicao)}</code>
                       </div>
                     )}
                   </div>

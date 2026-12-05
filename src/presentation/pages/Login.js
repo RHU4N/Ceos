@@ -1,7 +1,7 @@
 import React from "react";
 import "../components/Style.css"; // <-- ajuste para importar o CSS de componentes globais
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import LoginUser from "../../domain/usecases/LoginUser";
 import UserApiRepository from "../../infrastructure/api/UserApiRepository";
@@ -11,7 +11,9 @@ import { useLoading } from "../context/LoadingContext";
 import { speak, useTTS } from "../../hooks/useTTS";
 
 const Login = () => {
-  const [email, setEmail] = useState("");
+  const location = useLocation();
+  const vindoDoCadastro = Boolean(location.state?.cadastro);
+  const [email, setEmail] = useState(location.state?.email || "");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const { loading, setLoading } = useLoading();
@@ -97,6 +99,11 @@ const Login = () => {
               disabled={loading}
               onSpeak={() => speak("Campo senha")}
             />
+            {vindoDoCadastro && !erro && (
+              <div className="alert alert-success mt-2 mb-2" role="status">
+                Conta criada! Agora entre com sua senha.
+              </div>
+            )}
             <button
               type="submit"
               className="btn btn-primary w-100 mt-2 fw-bold"
