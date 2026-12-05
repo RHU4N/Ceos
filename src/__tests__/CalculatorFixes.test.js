@@ -63,8 +63,8 @@ describe('lista de números (Estatística)', () => {
 describe('campos obrigatórios por tipo (P2-2)', () => {
   test('Dinâmica: campo vazio não vira 0 e a API não é chamada', async () => {
     const spy = jest.spyOn(PhysicsApiRepository.prototype, 'calcularDinamica');
-    const { container } = renderPage(<Dinamica />);
-    fireEvent.submit(container.querySelector('form'));
+    renderPage(<Dinamica />);
+    fireEvent.click(screen.getByRole('button', { name: 'Calcular' }));
     expect(await screen.findByText('Informe massa (m, kg).')).toBeInTheDocument();
     expect(spy).not.toHaveBeenCalled();
   });
