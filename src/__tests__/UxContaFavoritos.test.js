@@ -9,16 +9,19 @@ import Register from '../presentation/pages/Register';
 import Favoritos from '../presentation/pages/Favoritos';
 import FuncoesPersonalizadas from '../presentation/pages/FuncoesPersonalizadas';
 import Navbar from '../presentation/components/Navbar';
+import AccountShortcuts from '../presentation/components/AccountShortcuts';
+import CatalogoCalculadoras from '../presentation/pages/CatalogoCalculadoras';
 import { LoadingProvider } from '../presentation/context/LoadingContext';
 import apiClient from '../infrastructure/api/apiClient';
 
 jest.mock('../infrastructure/api/apiClient', () => ({ __esModule: true, default: { post: jest.fn(), get: jest.fn() } }));
-jest.mock('../presentation/context/AuthContext', () => ({ useAuth: () => ({ user: null, login: jest.fn(), logout: jest.fn() }) }));
+let mockUser = null;
+jest.mock('../presentation/context/AuthContext', () => ({ useAuth: () => ({ user: mockUser, login: jest.fn(), logout: jest.fn() }) }));
 jest.mock('../presentation/context/FavoritesContext', () => ({
   useFavorites: () => ({ favorites: [], loading: false, error: '', isFavorited: () => false, toggleFavorite: jest.fn(), removeFavorite: jest.fn(), refresh: jest.fn() }),
 }));
 
-afterEach(() => jest.clearAllMocks());
+afterEach(() => { jest.clearAllMocks(); mockUser = null; });
 
 test('trocar de página volta ao topo; âncora (#planos) não', () => {
   const scroll = jest.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -71,4 +74,26 @@ test('menu chama as funções do usuário de "Minhas funções"', () => {
   render(<MemoryRouter><LoadingProvider><Navbar /></LoadingProvider></MemoryRouter>);
   expect(screen.getByRole('link', { name: 'Minhas funções' })).toHaveAttribute('href', '/funcoes-personalizadas');
   expect(screen.queryByRole('link', { name: /^Funções$/ })).not.toBeInTheDocument();
+});
+
+test('início sem sessão: Criar conta grátis e Entrar', () => {
+  render(<MemoryRouter><AccountShortcuts /></MemoryRouter>);
+  expect(screen.getByRole('link', { name: 'Criar conta grátis' })).toHaveAttribute('href', '/register');
+  expect(screen.getByRole('link', { name: 'Já tenho conta: entrar' })).toHaveAttribute('href', '/login');
+});
+
+test('início com sessão: atalhos para Favoritos, Minhas funções e Histórico', () => {
+  mockUser = { id: 'u-1', nome: 'Ana' };
+  render(<MemoryRouter><AccountShortcuts /></MemoryRouter>);
+  expect(screen.getByRole('heading', { name: 'Acesso rápido' })).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /^Favoritos:/ })).toHaveAttribute('href', '/favoritos');
+  expect(screen.getByRole('link', { name: /^Minhas funções:/ })).toHaveAttribute('href', '/funcoes-personalizadas');
+  expect(screen.getByRole('link', { name: /^Histórico:/ })).toHaveAttribute('href', '/historico');
+});
+
+test('catálogo de calculadoras mostra Minhas funções e Favoritos no topo', () => {
+  render(<MemoryRouter><CatalogoCalculadoras /></MemoryRouter>);
+  const nav = screen.getByRole('navigation', { name: 'Seus itens' });
+  expect(nav).toContainElement(screen.getByRole('link', { name: 'ƒ(x) Minhas funções' }));
+  expect(screen.getByRole('link', { name: '★ Favoritos' })).toHaveAttribute('href', '/favoritos');
 });

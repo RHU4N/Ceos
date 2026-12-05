@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Sobre from '../components/Sobre';
+import AccountShortcuts from '../components/AccountShortcuts';
 import useScrollToSobre from '../hooks/useScrollToSobre';
 import { useEffect } from 'react';
 import { speak, useTTS } from '../../hooks/useTTS';
@@ -31,6 +32,7 @@ const Home = () => {
           Saiba Mais
         </Link>
       </div>
+      <AccountShortcuts />
       <div className="page-container">
         <div className="left-section">
           <h2 onMouseEnter={() => speak('Descubra mais sobre Matemática, Física e Química com Céos')} onFocus={() => speak('Descubra mais sobre Matemática, Física e Química com Céos')}>
