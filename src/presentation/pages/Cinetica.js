@@ -98,17 +98,17 @@ function Cinetica() {
   };
 
   const fillExample = (key) => {
-    const ex = examples[key] || {};
+    const ex = examples[key];
     setTipo(key);
     if (ex.s0 !== undefined) setS0(String(ex.s0)); else setS0('');
     if (ex.sf !== undefined) setSf(String(ex.sf)); else setSf('');
     if (ex.t0 !== undefined) setT0(String(ex.t0)); else setT0('');
-    if (ex.tf !== undefined) setTf(String(ex.tf)); else setTf('');
+    setTf(String(ex.tf));
     if (ex.v0 !== undefined) setV0(String(ex.v0)); else setV0('');
     if (ex.vf !== undefined) setVf(String(ex.vf)); else setVf('');
     if (ex.v !== undefined) setV(String(ex.v)); else setV('');
-    if (ex.a !== undefined) setA(String(ex.a)); else setA('');
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    setA('');
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
@@ -119,7 +119,7 @@ function Cinetica() {
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(key)}
       />
     );

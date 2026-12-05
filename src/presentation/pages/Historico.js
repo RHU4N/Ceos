@@ -36,7 +36,7 @@ function Historico() {
           if (stored) {
             const parsed = JSON.parse(stored);
             const localHist = parsed?.id === user.id && Array.isArray(parsed.historico) ? parsed.historico : [];
-            setHistorico(Array.isArray(localHist) ? localHist : []);
+            setHistorico(localHist);
           } else {
             setHistorico([]);
           }
@@ -52,7 +52,7 @@ function Historico() {
         if (stored) {
           const parsed = JSON.parse(stored);
           const localHist = parsed?.id === user.id && Array.isArray(parsed.historico) ? parsed.historico : [];
-          setHistorico(Array.isArray(localHist) ? localHist : []);
+          setHistorico(localHist);
         } else {
           setHistorico([]);
         }
@@ -71,7 +71,7 @@ function Historico() {
   const [exportPos, setExportPos] = React.useState(null);
   const exportBtnRef = React.useRef(null);
   const downloadFile = (content, filename, mime) => {
-    const blob = new Blob([content], { type: mime || 'application/octet-stream' });
+    const blob = new Blob([content], { type: mime });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
@@ -185,6 +185,11 @@ function Historico() {
     const key = parts[0] ? parts[0].toLowerCase() : '';
     // check all parts for more robust matching (e.g. 'Quimica:Solucoes:...')
     const has = (s) => allParts.includes(s.toLowerCase());
+    // As calculadoras salvam "Grande área:Calculadora:subtipo" (ex.: "Fisica:Cinetica:mru"):
+    // nesse formato a calculadora está no segundo segmento e o subtipo no terceiro.
+    const grouped = ['matematica', 'fisica', 'quimica'].includes(key) && Boolean(parts[1]);
+    const area = grouped ? parts[1].toLowerCase() : key;
+    const groupedSubtype = () => { if (grouped && parts[2]) state.subtype = parts[2]; };
 
     if (key.includes('matematicafinanceira') || has('matematicafinanceira')) {
       route = '/matematica/financeira';
@@ -193,19 +198,24 @@ function Historico() {
     } else if ((key === 'matematica' && parts[1] && parts[1].toLowerCase() === 'funcao') || has('funcao')) {
       route = '/matematica/funcao';
       if (parts[2]) state.subtype = parts[2];
-    } else if (key.includes('funcao')) {
+    } else if (key.includes('funcao') && !key.includes('funcaopersonalizada')) {
       route = '/matematica/funcao';
       if (parts[1]) state.subtype = parts[1];
-    } else if (has('analise') || has('analisecomb') || key.includes('analise') || key.includes('analisecomb')) {
+    } else if (has('analise') || has('analisecomb') || area.includes('analise')) {
       route = '/matematica/analise-combinatoria';
-    } else if (key.includes('estatistica')) {
+      groupedSubtype();
+    } else if (area.includes('estatistica')) {
       route = '/matematica/estatistica';
-    } else if (key.includes('cinetica')) {
+      groupedSubtype();
+    } else if (area.includes('cinetica')) {
       route = '/fisica/cinetica';
-    } else if (key.includes('dinamica')) {
+      groupedSubtype();
+    } else if (area.includes('dinamica')) {
       route = '/fisica/dinamica';
-    } else if (key.includes('energia')) {
+      groupedSubtype();
+    } else if (area.includes('energia')) {
       route = '/fisica/energia';
+      groupedSubtype();
     } else if (
       key.includes('termologia') ||
       has('termologia') ||
@@ -214,8 +224,9 @@ function Historico() {
       has('pontodeorvalho')
     ) {
       route = '/fisica/termologia/ponto-de-orvalho';
-    } else if (key.includes('concentracao')) {
+    } else if (area.includes('concentracao')) {
       route = '/quimica/concentracao';
+      groupedSubtype();
     } else if (key.includes('estequiometria') || has('estequiometria')) {
       route = '/quimica/estequiometria';
       if (parts[2]) state.subtype = parts[2];

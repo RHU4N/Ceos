@@ -31,3 +31,8 @@ docker-compose.override.yml
 *.pfx
 .cache/
 *.tmp
+
+# Cypress (build local e artefatos)
+build-cypress/
+cypress/screenshots/
+cypress/videos/
