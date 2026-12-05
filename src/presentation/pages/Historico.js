@@ -6,6 +6,7 @@ import { useLoading } from '../context/LoadingContext';
 import { fetchHistorico, deleteHistoricoItem, clearHistorico } from '../../infrastructure/api/historicoClient';
 import { speak, useTTS } from '../../hooks/useTTS';
 import { formatResult } from '../../domain/formatResult';
+import { historyTitle, historyValues } from '../../domain/historyLabel';
 
 function Historico() {
   const { user } = useAuth();
@@ -354,19 +355,19 @@ function Historico() {
                 return (
                   <div key={id} className="list-group-item d-flex justify-content-between align-items-start">
                     <div className="historico-item-content">
-                      <div className="fw-bold">{item.tipo}</div>
-                      <div className="text-muted small">{item.valores}</div>
+                      <div className="fw-bold">{historyTitle(item.tipo)}</div>
+                      <div className="text-muted small">{historyValues(item.valores)}</div>
                       <div className="mt-1">Resultado: <strong>{formatResult(item.resultado)}</strong></div>
                       {dateText && <div className="text-muted small mt-1">{dateText}</div>}
                     </div>
                     <div className="historico-item-actions">
-                      <button type="button" className="btn btn-sm historico-btn historico-copy" title="Copiar valores e resultado" aria-label={`Copiar valores e resultado: ${item.tipo}`} onClick={() => copyCard(item)}>
+                      <button type="button" className="btn btn-sm historico-btn historico-copy" title="Copiar valores e resultado" aria-label={`Copiar valores e resultado: ${historyTitle(item.tipo)}`} onClick={() => copyCard(item)}>
                         <FaClipboard aria-hidden="true" />
                       </button>
-                      <button type="button" className="btn btn-sm historico-btn historico-open" title="Abrir (duplo clique também funciona)" aria-label={`Abrir calculadora com estes valores: ${item.tipo}`} onClick={() => handleOpen(item)} onDoubleClick={() => handleOpen(item)}>
+                      <button type="button" className="btn btn-sm historico-btn historico-open" title="Abrir (duplo clique também funciona)" aria-label={`Abrir calculadora com estes valores: ${historyTitle(item.tipo)}`} onClick={() => handleOpen(item)} onDoubleClick={() => handleOpen(item)}>
                         <FaExternalLinkAlt aria-hidden="true" />
                       </button>
-                      <button type="button" className="btn btn-sm historico-btn historico-delete" title="Remover" aria-label={`Remover do histórico: ${item.tipo}${dateText ? `, ${dateText}` : ''}`} onClick={() => handleDelete(id)} disabled={busy}>
+                      <button type="button" className="btn btn-sm historico-btn historico-delete" title="Remover" aria-label={`Remover do histórico: ${historyTitle(item.tipo)}${dateText ? `, ${dateText}` : ''}`} onClick={() => handleDelete(id)} disabled={busy}>
                         <FaTrash aria-hidden="true" />
                       </button>
                       {copiedId && copiedId === (item._id || item.id || item._key) && (

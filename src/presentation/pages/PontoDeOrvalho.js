@@ -755,7 +755,7 @@ function PontoDeOrvalho() {
 
                 {resultado.substituicao && (
                   <p className="mb-2">
-                    <strong>Substituição:</strong> <code>{resultado.substituicao}</code>
+                    <strong>Substituição:</strong> <code>{formatResult(resultado.substituicao)}</code>
                   </p>
                 )}
 
@@ -772,7 +772,7 @@ function PontoDeOrvalho() {
 
                 {resultado.interpretacao && (
                   <p className="mb-0 mt-2">
-                    <strong>Interpretação:</strong> <em>{resultado.interpretacao}</em>
+                    <strong>Interpretação:</strong> <em>{formatResult(resultado.interpretacao)}</em>
                   </p>
                 )}
               </div>

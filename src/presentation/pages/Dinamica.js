@@ -12,10 +12,17 @@ import FavoriteButton from '../components/FavoriteButton';
 import { formatResult } from '../../domain/formatResult';
 
 
+// Campos de cada cálculo, como no app: [estado, rótulo, símbolo do exemplo]. A MathAPI usa g = 9,81 m/s² fixo.
+const CAMPOS = {
+  'forca-resultante': [['m', 'Massa (m, kg)', 'm'], ['a', 'Aceleração (a, m/s²)', 'a']],
+  peso: [['m', 'Massa (m, kg)', 'm']],
+  'forca-atrito': [['mu', 'Coeficiente de atrito (μ)', 'μ'], ['N', 'Força normal (N, em newtons)', 'N']],
+  'forca-elastica': [['k', 'Constante elástica (k, N/m)', 'k'], ['x', 'Deformação (x, m)', 'x']],
+};
+
 function Dinamica() {
   const [tipo, setTipo] = useState('forca-resultante');
   const [m, setM] = useState('');
-  const [g, setG] = useState('9.81');
   const [mu, setMu] = useState('');
   const [N, setN] = useState('');
   const [a, setA] = useState('');
@@ -24,6 +31,8 @@ function Dinamica() {
   const [result, setResult] = useState(null);
   const [erro, setErro] = useState('');
   const { loading, setLoading } = useLoading();
+  const valores = { m, mu, N, a, k, x };
+  const alterar = { m: setM, mu: setMu, N: setN, a: setA, k: setK, x: setX };
   const { user } = useAuth();
   const location = useLocation();
 
@@ -32,7 +41,6 @@ function Dinamica() {
     const subtype = location?.state?.subtype;
     if (values) {
       if (values.m !== undefined) setM(String(values.m));
-      if (values.g !== undefined) setG(String(values.g));
       if (values.mu !== undefined) setMu(String(values.mu));
       if (values.N !== undefined) setN(String(values.N));
       if (values.a !== undefined) setA(String(values.a));
@@ -46,6 +54,12 @@ function Dinamica() {
     e.preventDefault();
     setErro('');
     setResult(null);
+    const faltando = (CAMPOS[String(tipo).toLowerCase()] || []).find(([key]) => String(valores[key] ?? '').trim() === '');
+    if (faltando) {
+      setErro(`Informe ${faltando[1].toLowerCase()}.`);
+      speak(`Informe ${faltando[1]}`);
+      return;
+    }
     setLoading(true);
     document.body.classList.add('loading-global');
     try {
@@ -78,7 +92,7 @@ function Dinamica() {
     }
   };
 
-  const handleClear = () => { setTipo('forca-resultante'); setM(''); setG('9.81'); setMu(''); setN(''); setA(''); setK(''); setX(''); setResult(null); setErro(''); setLoading(false); speak('Campos limpos'); };
+  const handleClear = () => { setTipo('forca-resultante'); setM(''); setMu(''); setN(''); setA(''); setK(''); setX(''); setResult(null); setErro(''); setLoading(false); speak('Campos limpos'); };
 
   const examples = {
     'forca-resultante': { m: 10, a: 2, result: '20 N', formula: 'F = m * a' },
@@ -91,7 +105,6 @@ function Dinamica() {
     const ex = examples[key] || {};
     setTipo(key);
     if (ex.m !== undefined) setM(String(ex.m)); else setM('');
-    if (ex.g !== undefined) setG(String(ex.g)); else setG('9.81');
     if (ex.a !== undefined) setA(String(ex.a)); else setA('');
     if (ex.mu !== undefined) setMu(String(ex.mu)); else setMu('');
     if (ex.N !== undefined) setN(String(ex.N)); else setN('');
@@ -103,7 +116,7 @@ function Dinamica() {
   const renderExplanation = (key) => {
     const ex = examples[key];
     if (!ex) return null;
-    const pairs = Object.keys(ex).filter(k=>['m','g','a','mu','N','k','x'].includes(k)).map(k=>`${k}=${ex[k]}`);
+    const pairs = (CAMPOS[key] || []).map(([campo, , simbolo]) => `${simbolo}=${ex[campo]}`).concat(ex.g ? [`g=${ex.g}`] : []);
     return (
       <ExplanationCard
         formula={ex.formula}
@@ -139,7 +152,7 @@ function Dinamica() {
           <form className="op-card p-4 col-12 col-md-10 col-lg-8" onSubmit={handleSubmit}>
             <div className="mb-3">
               <label htmlFor="dinamica-tipo" className="form-label">Tipo</label>
-              <select id="dinamica-tipo" className="form-select" value={tipo} onChange={e => { setTipo(e.target.value); speak(e.target.value); }} disabled={loading}>
+              <select id="dinamica-tipo" className="form-select" value={tipo} onChange={e => { setTipo(e.target.value); setM(''); setMu(''); setN(''); setA(''); setK(''); setX(''); setResult(null); setErro(''); speak(e.target.value); }} disabled={loading}>
                 <option value="forca-resultante">Força resultante</option>
                 <option value="peso">Peso</option>
                 <option value="forca-atrito">Força de atrito</option>
@@ -148,31 +161,14 @@ function Dinamica() {
             </div>
 
             <div className="row g-2">
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="massa (kg)" aria-label="massa (kg)" value={m} onChange={e => setM(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" aria-label="g: aceleração da gravidade (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="μ (coef. atrito)" aria-label="μ: coeficiente de atrito" value={mu} onChange={e => setMu(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="N (força normal)" aria-label="N: força normal (N)" value={N} onChange={e => setN(e.target.value)} disabled={loading} />
-              </div>
+              {(CAMPOS[tipo] || []).map(([key, label]) => (
+                <div className="col-12 col-sm" key={key}>
+                  <label htmlFor={`dinamica-${key}`} className="form-label small mb-1">{label}</label>
+                  <input id={`dinamica-${key}`} type="number" step="any" className="form-control" value={valores[key]} onChange={(e) => alterar[key](e.target.value)} required disabled={loading} />
+                </div>
+              ))}
             </div>
-
-            <div className="row g-2 mt-2">
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="a (aceleração)" aria-label="a: aceleração (m/s²)" value={a} onChange={e => setA(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" aria-label="k: constante elástica (N/m)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="x (deformação)" aria-label="x: deformação (m)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
-              </div>
-            </div>
+            {tipo === 'peso' && <p className="small text-muted mt-2 mb-0">g = 9,81 m/s² (gravidade padrão)</p>}
 
             <button className="btn btn-primary mt-3" type="submit" disabled={loading}>{loading ? 'Calculando...' : 'Calcular'}</button>
 

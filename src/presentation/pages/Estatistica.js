@@ -10,6 +10,8 @@ import { saveHistorico } from '../../infrastructure/api/historicoClient';
 import { speak as speakText } from "../../hooks/useTTS";
 import ExplanationCard from '../components/ExplanationCard';
 import FavoriteButton from '../components/FavoriteButton';
+import { formatResult } from '../../domain/formatResult';
+import { parseNumberList } from '../../domain/numberList';
 
 function Estatistica() {
   const [tipo, setTipo] = useState('media');
@@ -33,6 +35,12 @@ function Estatistica() {
     e.preventDefault();
     setErro('');
     setResultado(null);
+    const lista = parseNumberList(numeros);
+    if (!lista) {
+      setErro('Informe números válidos separados por vírgula (ou por ponto e vírgula, se usar decimais com vírgula: 2,5; 3,5).');
+      speakText('Informe números válidos.');
+      return;
+    }
     setLoading(true);
 
     document.body.classList.add('loading-global');
@@ -41,7 +49,7 @@ function Estatistica() {
     const calcular = new CalcularEstatistica(mathRepository);
 
     try {
-      let data = { numeros: numeros.split(',').map(Number) };
+      const data = { numeros: lista };
 
       const resultado = await calcular.execute({ tipo, data });
 
@@ -49,18 +57,14 @@ function Estatistica() {
       try {
         if (user) {
           const valores = (numeros || '').trim();
-          const resultadoStr = Array.isArray(resultado) ? resultado.join(', ') : String(resultado);
+          const resultadoStr = formatResult(resultado);
           await saveHistorico({ tipo: `Matematica:Estatistica:${tipo}`, valores, resultado: resultadoStr });
         }
       } catch (err) {
         console.warn('Não foi possível salvar histórico:', err?.message || err);
       }
 
-      speakText(
-        Array.isArray(resultado)
-          ? `O resultado é ${resultado.join(", ")}`
-          : `O resultado é ${resultado}`
-      );
+      speakText(`O resultado é ${formatResult(resultado)}`);
 
     } catch (err) {
       setErro(err.message || 'Erro ao calcular');
@@ -186,7 +190,7 @@ function Estatistica() {
               <input
                 type="text"
                 className="form-control"
-                placeholder="Números separados por vírgula (ex: 1,2,3)"
+                placeholder="Separados por vírgula (1, 2, 3) ou, com decimais, por ponto e vírgula (2,5; 3,5)"
                 value={numeros}
                 onChange={e => setNumeros(e.target.value)}
                 required
@@ -233,8 +237,8 @@ function Estatistica() {
             </div>
 
             {resultado !== null && (
-              <div className="alert alert-success mt-3" role="status" onMouseEnter={() => speakText(Array.isArray(resultado) ? `Resultado: ${resultado.join(", ")}` : `Resultado: ${resultado}`)} onFocus={() => speakText(Array.isArray(resultado) ? `Resultado: ${resultado.join(", ")}` : `Resultado: ${resultado}`)}>
-                Resultado: {Array.isArray(resultado) ? resultado.join(', ') : resultado}
+              <div className="alert alert-success mt-3" role="status" onMouseEnter={() => speakText(`Resultado: ${formatResult(resultado)}`)} onFocus={() => speakText(`Resultado: ${formatResult(resultado)}`)}>
+                Resultado: {formatResult(resultado)}
               </div>
             )}
 

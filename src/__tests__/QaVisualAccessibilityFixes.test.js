@@ -199,7 +199,9 @@ describe('QA Visual and Accessibility Fixes', () => {
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(within(dialog).getByLabelText('Nome')).toHaveValue('Usuário QA');
     expect(within(dialog).getByLabelText('E-mail')).toBeDisabled();
-    expect(within(dialog).getByLabelText('Telefone')).toHaveValue('11999990000');
+    expect(within(dialog).getByLabelText(/^Telefone/)).toHaveValue('11999990000');
+    // P2-4: telefone é opcional no cadastro e na API; o modal não pode exigir o campo para salvar o nome.
+    expect(within(dialog).getByLabelText(/^Telefone/)).not.toBeRequired();
 
     const novaSenha = within(dialog).getByLabelText('Nova senha');
     fireEvent.change(novaSenha, { target: { value: 'NovaSenha!123' } });

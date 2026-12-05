@@ -186,10 +186,12 @@ describe('Quimica, Solucoes, Estequiometria, Termoquimica & PontoDeOrvalho', () 
       },
     });
     const esteqResult = await screen.findByRole('region', { name: 'Resultado estequiométrico' });
-    expect(within(esteqResult).getByText(/produzindo 54\.045 g/)).toBeInTheDocument();
+    // A API devolve "54.045"; a tela mostra vírgula decimal (P2-1 da homologação de 04/12).
+    expect(within(esteqResult).getByText(/produzindo 54,045 g/)).toBeInTheDocument();
+    expect(within(esteqResult).queryByText(/54\.045/)).not.toBeInTheDocument();
   });
 
-  test('Termoquimica calculates calor-sensivel (200, 4.18, Ti=20, Tf=30 -> 8360 J / 8.36 kJ)', async () => {
+  test('Termoquimica calculates calor-sensivel (200, 4.18, Ti=20, Tf=30 -> 8360 J / 8,36 kJ)', async () => {
     const spy = jest
       .spyOn(ChemistryApiRepository.prototype, 'calcularTermoquimica')
       .mockResolvedValue({
@@ -233,8 +235,10 @@ describe('Quimica, Solucoes, Estequiometria, Termoquimica & PontoDeOrvalho', () 
         temperaturaFinal: 30,
       },
     });
-    expect(await screen.findByText(/8360 J \(8\.36 kJ\)/)).toBeInTheDocument();
-    expect(screen.getByText('200 · 4.18 · (30 − 20) = 8360 J')).toBeInTheDocument();
+    // Resultado, substituição e valores com vírgula decimal, como no app (P2-1).
+    expect(await screen.findByText(/8360 J \(8,36 kJ\)/)).toBeInTheDocument();
+    expect(screen.getByText('200 · 4,18 · (30 − 20) = 8360 J')).toBeInTheDocument();
+    expect(screen.queryByText(/8\.36 kJ/)).not.toBeInTheDocument();
     expect(screen.getByText(/Processo endotérmico/)).toBeInTheDocument();
   });
 

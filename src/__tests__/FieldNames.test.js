@@ -28,8 +28,8 @@ const renderPage = (ui) => render(<MemoryRouter><LoadingProvider>{ui}</LoadingPr
 describe('nomes acessíveis dos campos das calculadoras', () => {
   test.each([
     ['Cinemática', Cinetica, ['s0: posição inicial (m)', 'v0: velocidade inicial (m/s)', 'a / raio / ângulo: aceleração, raio ou ângulo']],
-    ['Dinâmica', Dinamica, ['massa (kg)', 'μ: coeficiente de atrito', 'g: aceleração da gravidade (m/s²)']],
-    ['Energia', Energia, ['massa (kg)', 'velocidade (m/s)']],
+    ['Dinâmica', Dinamica, ['Massa (m, kg)', 'Aceleração (a, m/s²)']],
+    ['Energia', Energia, ['Força (F, N)', 'Distância (d, m)']],
     ['Concentração', Concentracao, ['moles do soluto (mol)', 'volume da solução (L)']],
     ['Matemática financeira', MatematicaFinanceira, ['p: porcentagem', 'v: valor']],
   ])('%s', (_, Page, labels) => {

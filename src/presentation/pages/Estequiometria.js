@@ -729,7 +729,7 @@ function Estequiometria() {
             {resultado && (
               <div className="mt-3 ceos-result-card" role="region" aria-label="Resultado estequiométrico">
                 <div className="alert alert-success mb-3">
-                  <strong>Resultado:</strong> {resultado.resultado}
+                  <strong>Resultado:</strong> {formatResult(resultado.resultado)}
                 </div>
 
                 {resultado.equacaoBalanceada && (
@@ -746,7 +746,7 @@ function Estequiometria() {
 
                 {resultado.substituicao && (
                   <p className="mb-2">
-                    <strong>Substituição:</strong> <code>{resultado.substituicao}</code>
+                    <strong>Substituição:</strong> <code>{formatResult(resultado.substituicao)}</code>
                   </p>
                 )}
 
@@ -768,16 +768,16 @@ function Estequiometria() {
                             <tr key={`reag-${r.formula}`}>
                               <td>Reagente</td>
                               <td>{r.formula}</td>
-                              <td>{r.coeficiente}</td>
-                              <td>{r.massaMolar}</td>
+                              <td>{formatResult(r.coeficiente)}</td>
+                              <td>{formatResult(r.massaMolar)}</td>
                             </tr>
                           ))}
                           {resultado.produtos.map((p) => (
                             <tr key={`prod-${p.formula}`}>
                               <td>Produto</td>
                               <td>{p.formula}</td>
-                              <td>{p.coeficiente}</td>
-                              <td>{p.massaMolar}</td>
+                              <td>{formatResult(p.coeficiente)}</td>
+                              <td>{formatResult(p.massaMolar)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -816,9 +816,9 @@ function Estequiometria() {
                           {resultado.composicao.map((c) => (
                             <tr key={c.elemento}>
                               <td>{c.elemento}</td>
-                              <td>{c.quantidade}</td>
-                              <td>{c.massaAtomica}</td>
-                              <td>{c.subtotal}</td>
+                              <td>{formatResult(c.quantidade)}</td>
+                              <td>{formatResult(c.massaAtomica)}</td>
+                              <td>{formatResult(c.subtotal)}</td>
                             </tr>
                           ))}
                         </tbody>
@@ -829,14 +829,14 @@ function Estequiometria() {
 
                 {resultado.massaTeoricaG !== undefined && (
                   <p className="mb-2">
-                    <strong>Rendimento teórico:</strong> {resultado.massaTeoricaG} g ({resultado.molsProduto} mol de {resultado.produto})
+                    <strong>Rendimento teórico:</strong> {formatResult(resultado.massaTeoricaG)} g ({formatResult(resultado.molsProduto)} mol de {resultado.produto})
                   </p>
                 )}
 
                 {resultado.razaoMolar !== undefined && (
                   <p className="mb-2">
-                    <strong>Proporção:</strong> {resultado.molsOrigem} mol ({resultado.massaOrigemG} g) de {resultado.especieOrigem} ↔{' '}
-                    {resultado.molsDestino} mol ({resultado.massaDestinoG} g) de {resultado.especieDestino} (razão {resultado.razaoMolar})
+                    <strong>Proporção:</strong> {formatResult(resultado.molsOrigem)} mol ({formatResult(resultado.massaOrigemG)} g) de {resultado.especieOrigem} ↔{' '}
+                    {formatResult(resultado.molsDestino)} mol ({formatResult(resultado.massaDestinoG)} g) de {resultado.especieDestino} (razão {formatResult(resultado.razaoMolar)})
                   </p>
                 )}
 
@@ -858,9 +858,9 @@ function Estequiometria() {
                           {resultado.analiseReagentes.map((r) => (
                             <tr key={r.formula}>
                               <td>{r.formula}</td>
-                              <td>{r.molsDisponiveis} mol ({r.massaDisponivelG} g)</td>
-                              <td>{r.molsConsumidos} mol ({r.massaConsumidaG} g)</td>
-                              <td>{r.molsExcesso} mol ({r.massaExcessoG} g)</td>
+                              <td>{formatResult(r.molsDisponiveis)} mol ({formatResult(r.massaDisponivelG)} g)</td>
+                              <td>{formatResult(r.molsConsumidos)} mol ({formatResult(r.massaConsumidaG)} g)</td>
+                              <td>{formatResult(r.molsExcesso)} mol ({formatResult(r.massaExcessoG)} g)</td>
                               <td>{r.limitante ? 'Limitante' : 'Em excesso'}</td>
                             </tr>
                           ))}
@@ -876,7 +876,7 @@ function Estequiometria() {
                     <ul className="mb-0 mt-1 ps-3">
                       {resultado.produtosGerados.map((p) => (
                         <li key={p.formula} className="d-block m-0 p-1">
-                          {p.formula}: <strong>{p.molsGerados} mol</strong> ({p.massaGeradaG} g)
+                          {p.formula}: <strong>{formatResult(p.molsGerados)} mol</strong> ({formatResult(p.massaGeradaG)} g)
                         </li>
                       ))}
                     </ul>
@@ -888,7 +888,7 @@ function Estequiometria() {
                     <strong>Passos:</strong>
                     <ol className="mb-0 mt-1 ps-3">
                       {resultado.passos.map((passo, idx) => (
-                        <li key={idx} className="d-block m-0 p-1">{passo}</li>
+                        <li key={idx} className="d-block m-0 p-1">{formatResult(passo)}</li>
                       ))}
                     </ol>
                   </div>
@@ -896,7 +896,7 @@ function Estequiometria() {
 
                 {resultado.interpretacao && (
                   <p className="mb-0 mt-2">
-                    <strong>Interpretação:</strong> <em>{resultado.interpretacao}</em>
+                    <strong>Interpretação:</strong> <em>{formatResult(resultado.interpretacao)}</em>
                   </p>
                 )}
               </div>

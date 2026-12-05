@@ -12,18 +12,29 @@ import FavoriteButton from '../components/FavoriteButton';
 import { formatResult } from '../../domain/formatResult';
 
 
+// Campos de cada cálculo, como no app: [estado, rótulo, símbolo do exemplo]. A MathAPI usa g = 9,81 m/s² fixo.
+// Potência = T / (sf − s0): o trabalho e os instantes inicial e final.
+const CAMPOS = {
+  trabalho: [['forca', 'Força (F, N)', 'F'], ['desloc', 'Distância (d, m)', 'd']],
+  cinetica: [['massa', 'Massa (m, kg)', 'm'], ['vel', 'Velocidade (v, m/s)', 'v']],
+  'potencial-gravitacional': [['massa', 'Massa (m, kg)', 'm'], ['x', 'Altura (h, m)', 'h']],
+  'potencial-elastica': [['k', 'Constante elástica (k, N/m)', 'k'], ['x', 'Deformação (x, m)', 'x']],
+  potencia: [['forca', 'Trabalho (T, J)', 'T'], ['desloc', 'Tempo inicial (s0, s)', 's0'], ['massa', 'Tempo final (sf, s)', 'sf']],
+};
+
 function Energia() {
   const [tipo, setTipo] = useState('trabalho');
   const [forca, setForca] = useState('');
   const [desloc, setDesloc] = useState('');
   const [massa, setMassa] = useState('');
   const [vel, setVel] = useState('');
-  const [g, setG] = useState('9.81');
   const [k, setK] = useState('');
   const [x, setX] = useState('');
   const [result, setResult] = useState(null);
   const [erro, setErro] = useState('');
   const { loading, setLoading } = useLoading();
+  const valores = { forca, desloc, massa, vel, k, x };
+  const alterar = { forca: setForca, desloc: setDesloc, massa: setMassa, vel: setVel, k: setK, x: setX };
   const { user } = useAuth();
   const location = useLocation();
 
@@ -35,7 +46,6 @@ function Energia() {
       if (values.d !== undefined) setDesloc(String(values.d));
       if (values.m !== undefined) setMassa(String(values.m));
       if (values.v !== undefined) setVel(String(values.v));
-      if (values.g !== undefined) setG(String(values.g));
       if (values.k !== undefined) setK(String(values.k));
       if (values.x !== undefined) setX(String(values.x));
       if (values.T !== undefined) setForca(String(values.T));
@@ -49,6 +59,12 @@ function Energia() {
     e.preventDefault();
     setErro('');
     setResult(null);
+    const faltando = (CAMPOS[String(tipo).toLowerCase()] || []).find(([key]) => String(valores[key] ?? '').trim() === '');
+    if (faltando) {
+      setErro(`Informe ${faltando[1].toLowerCase()}.`);
+      speak(`Informe ${faltando[1]}`);
+      return;
+    }
     setLoading(true);
     document.body.classList.add('loading-global');
     try {
@@ -82,12 +98,14 @@ function Energia() {
     }
   };
 
-  const handleClear = () => { setTipo('trabalho'); setForca(''); setDesloc(''); setMassa(''); setVel(''); setG('9.81'); setK(''); setX(''); setResult(null); setErro(''); setLoading(false); speak('Campos limpos'); };
+  const handleClear = () => { setTipo('trabalho'); setForca(''); setDesloc(''); setMassa(''); setVel(''); setK(''); setX(''); setResult(null); setErro(''); setLoading(false); speak('Campos limpos'); };
 
   const examples = {
     trabalho: { forca: 10, desloc: 5, result: '50 J', formula: 'W = F * d' },
     cinetica: { massa: 2, vel: 3, result: '9 J', formula: 'E_k = 1/2 * m * v^2' },
-    'potencial-gravitacional': { massa: 2, x: 5, g: 9.81, result: '98.1 J', formula: 'E_p = m * g * h' }
+    'potencial-gravitacional': { massa: 2, x: 5, g: 9.81, result: '98.1 J', formula: 'E_p = m * g * h' },
+    'potencial-elastica': { k: 200, x: 0.1, result: '1 J', formula: 'E_el = k * x^2 / 2' },
+    potencia: { forca: 100, desloc: 0, massa: 4, result: '25 W', formula: 'P = T / (sf − s0)' }
   };
 
   const fillExample = (key) => {
@@ -97,7 +115,6 @@ function Energia() {
     if (ex.desloc !== undefined) setDesloc(String(ex.desloc)); else setDesloc('');
     if (ex.massa !== undefined) setMassa(String(ex.massa)); else setMassa('');
     if (ex.vel !== undefined) setVel(String(ex.vel)); else setVel('');
-    if (ex.g !== undefined) setG(String(ex.g)); else setG('9.81');
     if (ex.k !== undefined) setK(String(ex.k)); else setK('');
     if (ex.x !== undefined) setX(String(ex.x)); else setX('');
     speak('Exemplo copiado. ' + (ex.formula || ''));
@@ -106,7 +123,7 @@ function Energia() {
   const renderExplanation = (key) => {
     const ex = examples[key];
     if (!ex) return null;
-    const pairs = Object.keys(ex).filter(k=>['forca','desloc','massa','vel','g','k','x'].includes(k)).map(k=>`${k}=${ex[k]}`);
+    const pairs = (CAMPOS[key] || []).map(([campo, , simbolo]) => `${simbolo}=${ex[campo]}`).concat(ex.g ? [`g=${ex.g}`] : []);
     return (
       <ExplanationCard
         formula={ex.formula}
@@ -142,7 +159,7 @@ function Energia() {
           <form className="op-card p-4 col-12 col-md-10 col-lg-8" onSubmit={handleSubmit}>
             <div className="mb-3">
               <label htmlFor="energia-tipo" className="form-label">Tipo</label>
-              <select id="energia-tipo" className="form-select" value={tipo} onChange={e => { setTipo(e.target.value); speak(e.target.value); }} disabled={loading}>
+              <select id="energia-tipo" className="form-select" value={tipo} onChange={e => { setTipo(e.target.value); setForca(''); setDesloc(''); setMassa(''); setVel(''); setK(''); setX(''); setResult(null); setErro(''); speak(e.target.value); }} disabled={loading}>
                 <option value="trabalho">Trabalho</option>
                 <option value="cinetica">Energia cinética</option>
                 <option value="potencial-gravitacional">Potencial gravitacional</option>
@@ -152,31 +169,14 @@ function Energia() {
             </div>
 
             <div className="row g-2">
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="força / trabalho" aria-label="força / trabalho" value={forca} onChange={e => setForca(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="deslocamento / tempo / altura" aria-label="deslocamento / tempo / altura" value={desloc} onChange={e => setDesloc(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="massa" aria-label="massa (kg)" value={massa} onChange={e => setMassa(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="velocidade" aria-label="velocidade (m/s)" value={vel} onChange={e => setVel(e.target.value)} disabled={loading} />
-              </div>
+              {(CAMPOS[tipo] || []).map(([key, label]) => (
+                <div className="col-12 col-sm" key={key}>
+                  <label htmlFor={`energia-${key}`} className="form-label small mb-1">{label}</label>
+                  <input id={`energia-${key}`} type="number" step="any" className="form-control" value={valores[key]} onChange={(e) => alterar[key](e.target.value)} required disabled={loading} />
+                </div>
+              ))}
             </div>
-
-            <div className="row g-2 mt-2">
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="g (m/s²)" aria-label="g: aceleração da gravidade (m/s²)" value={g} onChange={e => setG(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="k (constante elástica)" aria-label="k: constante elástica (N/m)" value={k} onChange={e => setK(e.target.value)} disabled={loading} />
-              </div>
-              <div className="col">
-                <input type="number" step="any" className="form-control" placeholder="x (altura / deformação)" aria-label="x: altura ou deformação (m)" value={x} onChange={e => setX(e.target.value)} disabled={loading} />
-              </div>
-            </div>
+            {tipo === 'potencial-gravitacional' && <p className="small text-muted mt-2 mb-0">g = 9,81 m/s² (gravidade padrão)</p>}
 
             <button className="btn btn-primary mt-3" type="submit" disabled={loading}>{loading ? 'Calculando...' : 'Calcular'}</button>
 
