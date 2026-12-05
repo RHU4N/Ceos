@@ -4,12 +4,17 @@ import './Style.css';
 import MathApiRepository from '../../infrastructure/api/MathApiRepository';
 import { useLoading } from '../context/LoadingContext';
 import FavoriteButton from '../components/FavoriteButton';
+import ExplanationCard from '../components/ExplanationCard';
 
 const OPERATION_OPTIONS = [
   { value: 'soma', label: 'Adição de matriz' },
   { value: 'subtracao', label: 'Subtração de matriz' },
   { value: 'multiplicacao', label: 'Multiplicação de matriz' },
 ];
+
+// Mesmo exemplo do app: soma de duas matrizes 2×2.
+const EXEMPLO = { a: [['1', '2'], ['3', '4']], b: [['5', '6'], ['7', '8']] };
+const FORMULAS = { soma: 'Cᵢⱼ = Aᵢⱼ + Bᵢⱼ', subtracao: 'Cᵢⱼ = Aᵢⱼ − Bᵢⱼ', multiplicacao: 'Cᵢⱼ = Σₖ Aᵢₖ · Bₖⱼ' };
 
 function buildMatrix(rows, cols) {
   return Array.from({ length: rows }, () => Array.from({ length: cols }, () => ''));
@@ -25,7 +30,12 @@ function resizeMatrix(matrix, nextRows, nextCols) {
 }
 
 function normalizeMatrix(matrix) {
-  return matrix.map((row) => row.map((cell) => (cell === '' || cell === null || cell === undefined ? 0 : Number(cell))));
+  return matrix.map((row) => row.map((cell) => Number(cell)));
+}
+
+// Mesma regra do app: toda célula precisa de um número (uma célula vazia não vira 0 em silêncio).
+export function hasEmptyCell(matrix) {
+  return matrix.some((row) => row.some((cell) => cell === '' || cell === null || cell === undefined || !Number.isFinite(Number(cell))));
 }
 
 function MatrixBoard({ title, matrix, rows, cols, onCellChange }) {
@@ -82,12 +92,12 @@ function ResultBoard({ matrix }) {
 
 function Matrizes() {
   const [operacao, setOperacao] = useState('soma');
-  const [larguraA, setLarguraA] = useState(3);
-  const [alturaA, setAlturaA] = useState(4);
-  const [larguraB, setLarguraB] = useState(3);
-  const [alturaB, setAlturaB] = useState(4);
-  const [matrizA, setMatrizA] = useState(() => buildMatrix(4, 3));
-  const [matrizB, setMatrizB] = useState(() => buildMatrix(4, 3));
+  const [larguraA, setLarguraA] = useState(2);
+  const [alturaA, setAlturaA] = useState(2);
+  const [larguraB, setLarguraB] = useState(2);
+  const [alturaB, setAlturaB] = useState(2);
+  const [matrizA, setMatrizA] = useState(() => buildMatrix(2, 2));
+  const [matrizB, setMatrizB] = useState(() => buildMatrix(2, 2));
   const [resultado, setResultado] = useState(null);
   const [erro, setErro] = useState('');
   const { loading, setLoading } = useLoading();
@@ -124,6 +134,10 @@ function Matrizes() {
     event.preventDefault();
     setErro('');
     setResultado(null);
+    if (hasEmptyCell(matrizA) || hasEmptyCell(matrizB)) {
+      setErro('Preencha todas as células das matrizes com números válidos (use 0 onde o valor for zero).');
+      return;
+    }
     setLoading(true);
 
     try {
@@ -143,12 +157,24 @@ function Matrizes() {
 
   const handleClear = () => {
     setOperacao('soma');
-    setLarguraA(3);
-    setAlturaA(4);
-    setLarguraB(3);
-    setAlturaB(4);
-    setMatrizA(buildMatrix(4, 3));
-    setMatrizB(buildMatrix(4, 3));
+    setLarguraA(2);
+    setAlturaA(2);
+    setLarguraB(2);
+    setAlturaB(2);
+    setMatrizA(buildMatrix(2, 2));
+    setMatrizB(buildMatrix(2, 2));
+    setResultado(null);
+    setErro('');
+  };
+
+  const fillExample = () => {
+    setOperacao('soma');
+    setLarguraA(2);
+    setAlturaA(2);
+    setLarguraB(2);
+    setAlturaB(2);
+    setMatrizA(EXEMPLO.a.map((row) => [...row]));
+    setMatrizB(EXEMPLO.b.map((row) => [...row]));
     setResultado(null);
     setErro('');
   };
@@ -277,6 +303,12 @@ function Matrizes() {
                 <ResultBoard matrix={resultado} />
               </div>
             )}
+
+            <ExplanationCard
+              formula={FORMULAS[operacao]}
+              exampleText="A = [1 2; 3 4], B = [5 6; 7 8], soma → [6 8; 10 12]"
+              onCopyExample={fillExample}
+            />
           </form>
         </div>
       </div>

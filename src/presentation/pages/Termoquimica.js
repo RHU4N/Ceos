@@ -806,7 +806,7 @@ function Termoquimica() {
             {resultado && (
               <div className="mt-3 ceos-result-card" role="region" aria-label="Resultado termoquímico">
                 <div className="alert alert-success mb-3">
-                  <strong>Resultado:</strong> {resultado.resultado}
+                  <strong>Resultado:</strong> {formatResult(resultado.resultado)}
                 </div>
 
                 {resultado.formula && (
@@ -823,8 +823,8 @@ function Termoquimica() {
                         <li key={k} className="d-block m-0 p-1">
                           <strong>{formatVarLabel(k)}:</strong>{' '}
                           {Array.isArray(v)
-                            ? v.map((item) => `${item.coeficiente}×${item.substancia} (${item.entalpiaFormacao} kJ/mol)`).join(' + ')
-                            : String(v)}
+                            ? v.map((item) => `${formatResult(item.coeficiente)}×${item.substancia} (${formatResult(item.entalpiaFormacao)} kJ/mol)`).join(' + ')
+                            : formatResult(v)}
                         </li>
                       ))}
                     </ul>
@@ -833,7 +833,7 @@ function Termoquimica() {
 
                 {resultado.substituicao && (
                   <p className="mb-2">
-                    <strong>Substituição:</strong> <code>{resultado.substituicao}</code>
+                    <strong>Substituição:</strong> <code>{formatResult(resultado.substituicao)}</code>
                   </p>
                 )}
 
@@ -858,7 +858,7 @@ function Termoquimica() {
                     <strong>Passos:</strong>
                     <ol className="mb-0 mt-1 ps-3">
                       {resultado.passos.map((passo, idx) => (
-                        <li key={idx} className="d-block m-0 p-1">{passo}</li>
+                        <li key={idx} className="d-block m-0 p-1">{formatResult(passo)}</li>
                       ))}
                     </ol>
                   </div>
@@ -866,7 +866,7 @@ function Termoquimica() {
 
                 {resultado.interpretacao && (
                   <p className="mb-0 mt-2">
-                    <strong>Interpretação:</strong> <em>{resultado.interpretacao}</em>
+                    <strong>Interpretação:</strong> <em>{formatResult(resultado.interpretacao)}</em>
                   </p>
                 )}
               </div>

@@ -319,7 +319,7 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
               letterSpacing: 0.5,
             }}
           >
-            Telefone
+            Telefone <span className="fw-normal">(opcional)</span>
           </label>
           <div className="input-group mb-2">
             <span className="input-group-text bg-light" aria-hidden="true">
@@ -331,7 +331,9 @@ function EditProfileModal({ show, onClose, user, onUpdate, onDelete, onSessionIn
               className="form-control"
               value={telefone}
               onChange={(e) => setTelefone(e.target.value)}
-              required
+              placeholder="Opcional"
+              autoComplete="tel"
+              inputMode="tel"
               style={{
                 minWidth: 0,
                 fontFamily: "Montserrat, Arial, sans-serif",
