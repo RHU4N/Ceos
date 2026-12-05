@@ -32,6 +32,7 @@ import FuncoesPersonalizadas from './presentation/pages/FuncoesPersonalizadas';
 import CatalogoCalculadoras from './presentation/pages/CatalogoCalculadoras';
 import NotFound from './presentation/pages/NotFound';
 import RouteTitle from './presentation/components/RouteTitle';
+import ScrollToTop from './presentation/components/ScrollToTop';
 import { AuthProvider } from './presentation/context/AuthContext';
 import { FavoritesProvider } from './presentation/context/FavoritesContext';
 import { LoadingProvider } from './presentation/context/LoadingContext';
@@ -46,6 +47,7 @@ function App() {
           <Router>
             <IoTNotificationProvider>
             <RouteTitle />
+            <ScrollToTop />
             <Navbar />
             <main>
               <Routes>

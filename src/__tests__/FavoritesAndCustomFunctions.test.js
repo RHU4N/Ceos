@@ -234,7 +234,8 @@ describe('Favorites and Custom Functions', () => {
     await waitFor(() =>
       expect(customFunctionsClient.executeCustomFunction).toHaveBeenCalledWith('fn-1', { m: 2, v: 5 })
     );
-    expect(await screen.findByText('0.5 * 2 * 5^2')).toBeInTheDocument();
+    // Substituição com vírgula decimal, como os outros resultados (ensaio de 05/12).
+    expect(await screen.findByText('0,5 * 2 * 5^2')).toBeInTheDocument();
     expect(saveHistorico).toHaveBeenCalledWith(
       expect.objectContaining({
         tipo: 'FuncaoPersonalizada:Energia Cinética Atualizada',

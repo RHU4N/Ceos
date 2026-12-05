@@ -726,10 +726,10 @@ function Navbar() {
                   closeNavMenus();
                   speak('Funções personalizadas');
                 }}
-                onMouseEnter={() => !loading && speak('Funções personalizadas')}
-                onFocus={() => !loading && speak('Funções personalizadas')}
+                onMouseEnter={() => !loading && speak('Minhas funções personalizadas')}
+                onFocus={() => !loading && speak('Minhas funções personalizadas')}
               >
-                Funções
+                Minhas funções
               </Link>
             </li>
 

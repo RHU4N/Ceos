@@ -72,7 +72,8 @@ const Register = () => {
         confirmarSenha: form.confirmarSenha,
       });
       setSucesso('Conta criada! Redirecionando para o login...');
-      setTimeout(() => navigate('/login'), 1500);
+      // O login abre com o e-mail preenchido e a confirmação de que a conta foi criada.
+      setTimeout(() => navigate('/login', { state: { email: normalizeEmail(form.email), cadastro: true } }), 1200);
     } catch (err) {
       // Os dados digitados são mantidos; se a API indicar o campo, o erro aparece nele.
       const field = apiField(err?.response?.data?.error?.field);

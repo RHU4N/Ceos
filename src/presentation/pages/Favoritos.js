@@ -48,7 +48,8 @@ function Favoritos() {
               <h1 className="h2 mb-3">Favoritos</h1>
               <div className="alert alert-info">
                 Entre na sua conta para visualizar e gerenciar seus itens favoritos.{' '}
-                <Link to="/login" className="fw-bold">Ir para Login</Link>
+                <Link to="/login" className="fw-bold">Entrar</Link> ou{' '}
+                <Link to="/register" className="fw-bold">criar uma conta grátis</Link>
               </div>
             </div>
           </div>
