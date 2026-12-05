@@ -157,7 +157,8 @@ function Estequiometria() {
   };
 
   const handleRemoveReactant = (idx) => {
-    setReagentesList((prev) => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== idx)));
+    // O botão de remover fica desabilitado quando resta um único reagente.
+    setReagentesList((prev) => prev.filter((_, i) => i !== idx));
   };
 
   const handleReactantChange = (idx, field, val) => {
@@ -208,8 +209,8 @@ function Estequiometria() {
           })),
           ...(produtoAlvo.trim() ? { produtoAlvo: produtoAlvo.trim() } : {}),
         };
-      default:
-        return {};
+      // `action` só assume valores de ACTIONS (subtipos do histórico são validados).
+      // no default
     }
   };
 
@@ -276,7 +277,7 @@ function Estequiometria() {
   };
 
   const fillExample = (key) => {
-    const ex = EXAMPLES[key] || {};
+    const ex = EXAMPLES[key];
     setAction(key);
     setErro('');
     setResultado(null);
@@ -284,7 +285,6 @@ function Estequiometria() {
     if (ex.formulaQuimica !== undefined) setFormula(ex.formulaQuimica);
     if (ex.direcao !== undefined) setDirecao(ex.direcao);
     if (ex.massa !== undefined) setMassa(ex.massa);
-    if (ex.mols !== undefined) setMols(ex.mols);
     if (ex.especieOrigem !== undefined) setEspecieOrigem(ex.especieOrigem);
     if (ex.especieDestino !== undefined) setEspecieDestino(ex.especieDestino);
     if (ex.quantidadeMols !== undefined) setQuantidadeMols(ex.quantidadeMols);
@@ -295,12 +295,11 @@ function Estequiometria() {
     if (ex.reagentesList) setReagentesList(ex.reagentesList.map((r) => ({ ...r })));
     if (ex.produtoAlvo !== undefined) setProdutoAlvo(ex.produtoAlvo);
     if (key === 'conversao') setMassaMolar('');
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
     const ex = EXAMPLES[key];
-    if (!ex) return null;
     return (
       <ExplanationCard
         formula={ex.formula}
@@ -344,7 +343,7 @@ function Estequiometria() {
                   setAction(e.target.value);
                   setResultado(null);
                   setErro('');
-                  speak(e.target.options[e.target.selectedIndex]?.text || e.target.value);
+                  speak(e.target.options[e.target.selectedIndex].text);
                 }}
                 disabled={loading}
               >

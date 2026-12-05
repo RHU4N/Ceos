@@ -179,7 +179,8 @@ function Termoquimica() {
   };
 
   const removeListItem = (setter, idx) => {
-    setter((prev) => (prev.length <= 1 ? prev : prev.filter((_, i) => i !== idx)));
+    // O botão de remover fica desabilitado quando resta um único item.
+    setter((prev) => prev.filter((_, i) => i !== idx));
   };
 
   const buildPayload = (act) => {
@@ -234,8 +235,8 @@ function Termoquimica() {
         return modoClassificacao === 'deltaH'
           ? { deltaH: Number(valorClassificacao) }
           : { calor: Number(valorClassificacao) };
-      default:
-        return {};
+      // `action` só assume valores de ACTIONS (subtipos do histórico são validados).
+      // no default
     }
   };
 
@@ -300,7 +301,7 @@ function Termoquimica() {
   };
 
   const fillExample = (key) => {
-    const ex = EXAMPLES[key] || {};
+    const ex = EXAMPLES[key];
     setAction(key);
     setErro('');
     setResultado(null);
@@ -318,12 +319,11 @@ function Termoquimica() {
     if (ex.produtos) setProdutosList(ex.produtos.map((p) => ({ ...p })));
     if (ex.modoClassificacao !== undefined) setModoClassificacao(ex.modoClassificacao);
     if (ex.valorClassificacao !== undefined) setValorClassificacao(ex.valorClassificacao);
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
     const ex = EXAMPLES[key];
-    if (!ex) return null;
     return (
       <ExplanationCard
         formula={ex.formula}
@@ -367,7 +367,7 @@ function Termoquimica() {
                   setAction(e.target.value);
                   setResultado(null);
                   setErro('');
-                  speak(e.target.options[e.target.selectedIndex]?.text || e.target.value);
+                  speak(e.target.options[e.target.selectedIndex].text);
                 }}
                 disabled={loading}
               >

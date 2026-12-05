@@ -56,7 +56,7 @@ function Estatistica() {
       setResultado(resultado);
       try {
         if (user) {
-          const valores = (numeros || '').trim();
+          const valores = numeros.trim();
           const resultadoStr = formatResult(resultado);
           await saveHistorico({ tipo: `Matematica:Estatistica:${tipo}`, valores, resultado: resultadoStr });
         }
@@ -91,10 +91,10 @@ function Estatistica() {
   };
 
   const fillExample = (key) => {
-    const ex = examples[key] || {};
+    const ex = examples[key];
     setTipo(key);
-    setNumeros(ex.numeros || '');
-    speakText('Exemplo copiado. ' + (ex.formula || ''));
+    setNumeros(ex.numeros);
+    speakText('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
@@ -105,7 +105,7 @@ function Estatistica() {
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(key)}
       />
     );
@@ -175,8 +175,8 @@ function Estatistica() {
                   onKeyUp={(e) => {
                     try {
                       const sel = e.target;
-                      const text = sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].text;
-                      if (text) speakText(text);
+                      // Select controlado pelo React sempre mantém uma opção selecionada.
+                      speakText(sel.options[sel.selectedIndex].text);
                     } catch (err) {}
                   }}
               >

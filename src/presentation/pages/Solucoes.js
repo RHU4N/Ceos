@@ -85,7 +85,7 @@ function Solucoes() {
   };
 
   const fillExample = (actKey) => {
-    const ex = examples[actKey] || {};
+    const ex = examples[actKey];
     setAction(actKey);
     if (ex.soluto !== undefined) setSoluto(String(ex.soluto));
     if (ex.volume !== undefined) setVolume(String(ex.volume));
@@ -94,7 +94,7 @@ function Solucoes() {
     if (ex.n2 !== undefined) setN2(String(ex.n2));
     if (ex.massa !== undefined) setMassa(String(ex.massa));
     // speak a confirmation and the formula (TTS enabled, no separate "Ouvir" button)
-    speak('Exemplo copiado para o formulário. ' + (ex.formula || ''));
+    speak('Exemplo copiado para o formulário. ' + ex.formula);
   };
 
   const renderExplanation = (actKey) => {
@@ -105,7 +105,7 @@ function Solucoes() {
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(actKey)}
       />
     );
