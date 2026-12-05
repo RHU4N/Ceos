@@ -82,6 +82,12 @@ function CatalogoCalculadoras() {
           </div>
         </div>
 
+        {/* Itens do usuário no topo do catálogo, como no app. */}
+        <nav aria-label="Seus itens" className="d-flex justify-content-center flex-wrap gap-2 w-100 mb-3">
+          <Link to="/funcoes-personalizadas" className="btn btn-outline-primary fw-bold">ƒ(x) Minhas funções</Link>
+          <Link to="/favoritos" className="btn btn-outline-primary fw-bold">★ Favoritos</Link>
+        </nav>
+
         {filteredCalculators.length === 0 ? (
           <div className="alert alert-secondary w-100 text-center">
             Nenhuma calculadora encontrada para o filtro informado.
