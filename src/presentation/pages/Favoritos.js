@@ -8,7 +8,6 @@ import { speak } from '../../hooks/useTTS';
 import './Style.css';
 
 function resolveFavoriteRoute(fav) {
-  if (!fav) return '/calculadoras';
   if (fav.resourceType === 'calculation') {
     return getCalculatorRoute(fav.resourceId) || '/calculadoras';
   }

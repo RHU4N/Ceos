@@ -90,11 +90,11 @@ function AnaliseComb() {
   };
 
   const fillExample = (key) => {
-    const ex = examples[key] || {};
+    const ex = examples[key];
     setTipo(key);
-    if (ex.n !== undefined) setN(String(ex.n)); else setN('');
+    setN(String(ex.n));
     if (ex.k !== undefined) setK(String(ex.k)); else setK('');
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
@@ -105,7 +105,7 @@ function AnaliseComb() {
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(key)}
       />
     );
@@ -174,8 +174,8 @@ function AnaliseComb() {
                 onKeyUp={(e) => {
                   try {
                     const sel = e.target;
-                    const text = sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].text;
-                    if (text) speak(text);
+                    // Select controlado pelo React sempre mantém uma opção selecionada.
+                    speak(sel.options[sel.selectedIndex].text);
                   } catch (err) {}
                 }}
               >

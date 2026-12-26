@@ -76,14 +76,14 @@ function Concentracao() {
   };
 
   const fillExample = (key) => {
-    const ex = examples[key] || {};
+    const ex = examples[key];
     setAction(key);
     if (ex.moles !== undefined) setMoles(String(ex.moles)); else setMoles('');
     if (ex.volume !== undefined) setVolume(String(ex.volume)); else setVolume('');
     if (ex.equivalentes !== undefined) setEquivalentes(String(ex.equivalentes)); else setEquivalentes('');
     if (ex.massa_soluto !== undefined) setMassaSoluto(String(ex.massa_soluto)); else setMassaSoluto('');
     if (ex.massa_solucao !== undefined) setMassaSolucao(String(ex.massa_solucao)); else setMassaSolucao('');
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
@@ -94,7 +94,7 @@ function Concentracao() {
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(key)}
       />
     );

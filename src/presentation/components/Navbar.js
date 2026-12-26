@@ -525,7 +525,6 @@ function Navbar() {
   // Only active on wider screens (desktop) where the navbar is sticky.
   useEffect(() => {
     function onScroll() {
-      if (typeof window === 'undefined') return;
       if (window.innerWidth < 992) {
         setScrolled(false);
         return;

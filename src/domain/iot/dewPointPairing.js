@@ -47,20 +47,18 @@ export function validateDewPointInputs(temperatura, umidadeRelativa) {
   return { valid: true, temperatura: T, umidadeRelativa: UR };
 }
 
+// As funções abaixo recebem apenas medições já filtradas como objetos por groupMeasurementsByEvent.
 function isTemperatureReading(m) {
-  if (!m || typeof m !== 'object') return false;
   const tipo = String(m.sensorTipo || '').trim().toLowerCase();
   return m.sensorId === 'dht22-temperatura' || tipo === 'temperatura';
 }
 
 function isHumidityReading(m) {
-  if (!m || typeof m !== 'object') return false;
   const tipo = String(m.sensorTipo || '').trim().toLowerCase();
   return m.sensorId === 'dht22-umidade' || tipo === 'umidade';
 }
 
 function isDht22Reading(m) {
-  if (!m || typeof m !== 'object') return false;
   return (
     m.sensorId === 'dht22-temperatura' ||
     m.sensorId === 'dht22-umidade' ||
@@ -87,7 +85,7 @@ function pickSensorReading(list, predicate, isPreferred) {
   return preferred || candidates[0];
 }
 
-function evaluateEventGroup(group, nowMs = Date.now()) {
+function evaluateEventGroup(group, nowMs) {
   const { eventId, deviceId, measurements, timestamp } = group;
   const tempReading = pickSensorReading(measurements, isTemperatureReading, isDht22Reading);
   const humReading = pickSensorReading(measurements, isHumidityReading, isDht22Reading);

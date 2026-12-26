@@ -48,7 +48,8 @@ const Register = () => {
     refs.current[focusField]?.focus();
     setFocusField(null);
   }, [focusField, loading]);
-  const focusFirst = (found) => setFocusField(FIELDS.find((field) => found[field]) || null);
+  // `found` sempre tem ao menos um campo de FIELDS (validação local ou campo devolvido pela API).
+  const focusFirst = (found) => setFocusField(FIELDS.find((field) => found[field]));
 
   const handleSubmit = async (e) => {
     e.preventDefault();

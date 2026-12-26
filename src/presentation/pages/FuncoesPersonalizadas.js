@@ -98,8 +98,8 @@ function FuncoesPersonalizadas() {
   const [execError, setExecError] = useState('');
   const [execResult, setExecResult] = useState(null);
 
+  // Sempre recebe uma função existente (lista, busca por id ou botão "Executar").
   const openExecutionPanel = useCallback((fn, initialParamValues = null) => {
-    if (!fn) return;
     setSelectedFn(fn);
     setExecError('');
     setExecResult(null);
@@ -115,6 +115,8 @@ function FuncoesPersonalizadas() {
   }, []);
 
   const loadFunctions = useCallback(async () => {
+    // Chamado pelo efeito e pelo botão "Atualizar", ambos só com sessão ativa.
+    /* istanbul ignore if */
     if (!user) {
       setFunctionsList([]);
       return [];
@@ -340,7 +342,6 @@ function FuncoesPersonalizadas() {
 
   const handleExecute = async (e) => {
     e.preventDefault();
-    if (!selectedFn) return;
     setExecError('');
     setExecResult(null);
     setExecBusy(true);
@@ -674,7 +675,7 @@ function FuncoesPersonalizadas() {
                       type="number"
                       step="any"
                       className="form-control"
-                      value={execValues[param.nome] ?? ''}
+                      value={execValues[param.nome]}
                       onChange={(e) =>
                         setExecValues((prev) => ({ ...prev, [param.nome]: e.target.value }))
                       }

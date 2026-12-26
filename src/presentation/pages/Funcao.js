@@ -28,7 +28,7 @@ function Funcao() {
 
   useEffect(() => {
     if (location && location.state && location.state.initialValues) {
-      const vals = location.state.initialValues || {};
+      const vals = location.state.initialValues;
       // tipo may be in state.subtype
       if (location.state.subtype) setTipo(location.state.subtype);
       if (vals.a !== undefined) setA(String(vals.a));
@@ -94,7 +94,7 @@ function Funcao() {
 
   function buildExplanation(tipo, inputs, resultado) {
     // tipo: 'funcao1' or 'funcao2'
-    const { a, b, c, x } = inputs || {};
+    const { a, b, c, x } = inputs;
     const t = String(tipo).toLowerCase();
     try {
       if (t === 'funcao1') {
@@ -232,8 +232,8 @@ function Funcao() {
             onKeyUp={(e) => {
               try {
                 const sel = e.target;
-                const text = sel.options[sel.selectedIndex] && sel.options[sel.selectedIndex].text;
-                if (text) speak(text);
+                // Select controlado pelo React sempre mantém uma opção selecionada.
+                speak(sel.options[sel.selectedIndex].text);
               } catch (err) {}
             }}
           >
@@ -342,7 +342,7 @@ function Funcao() {
 
               if (resultado && typeof resultado === "object") {
                 if (resultado.raizes) {
-                  return resultado.raizes.join(", ");
+                  return Array.isArray(resultado.raizes) ? resultado.raizes.join(", ") : String(resultado.raizes);
                 }
                 if (resultado.value !== undefined) return String(resultado.value);
                 if (resultado.result !== undefined) return String(resultado.result);

@@ -59,7 +59,7 @@ function Energia() {
     e.preventDefault();
     setErro('');
     setResult(null);
-    const faltando = (CAMPOS[String(tipo).toLowerCase()] || []).find(([key]) => String(valores[key] ?? '').trim() === '');
+    const faltando = (CAMPOS[String(tipo).toLowerCase()] || []).find(([key]) => String(valores[key]).trim() === '');
     if (faltando) {
       setErro(`Informe ${faltando[1].toLowerCase()}.`);
       speak(`Informe ${faltando[1]}`);
@@ -109,7 +109,7 @@ function Energia() {
   };
 
   const fillExample = (key) => {
-    const ex = examples[key] || {};
+    const ex = examples[key];
     setTipo(key);
     if (ex.forca !== undefined) setForca(String(ex.forca)); else setForca('');
     if (ex.desloc !== undefined) setDesloc(String(ex.desloc)); else setDesloc('');
@@ -117,18 +117,18 @@ function Energia() {
     if (ex.vel !== undefined) setVel(String(ex.vel)); else setVel('');
     if (ex.k !== undefined) setK(String(ex.k)); else setK('');
     if (ex.x !== undefined) setX(String(ex.x)); else setX('');
-    speak('Exemplo copiado. ' + (ex.formula || ''));
+    speak('Exemplo copiado. ' + ex.formula);
   };
 
   const renderExplanation = (key) => {
     const ex = examples[key];
     if (!ex) return null;
-    const pairs = (CAMPOS[key] || []).map(([campo, , simbolo]) => `${simbolo}=${ex[campo]}`).concat(ex.g ? [`g=${ex.g}`] : []);
+    const pairs = CAMPOS[key].map(([campo, , simbolo]) => `${simbolo}=${ex[campo]}`).concat(ex.g ? [`g=${ex.g}`] : []);
     return (
       <ExplanationCard
         formula={ex.formula}
         examplePairs={pairs}
-        exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+        exampleText={`${pairs.join(', ')} → ${ex.result}`}
         onCopyExample={() => fillExample(key)}
       />
     );

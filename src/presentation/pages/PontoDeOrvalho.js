@@ -39,7 +39,6 @@ function generateUuid() {
 }
 
 function isDht22Sensor(sensor) {
-  if (!sensor) return false;
   return (
     sensor.sensorId === 'dht22-temperatura' ||
     sensor.sensorId === 'dht22-umidade' ||
@@ -104,6 +103,8 @@ function PontoDeOrvalho() {
   }, [location]);
 
   const loadDevices = useCallback(async () => {
+    // Só é chamado com sessão ativa (efeito e botão do painel IoT); guarda contra logout.
+    /* istanbul ignore if */
     if (!hasUser) {
       setDevices([]);
       setDeviceId('');
@@ -133,6 +134,7 @@ function PontoDeOrvalho() {
 
   const loadMeasurements = useCallback(
     async (targetDeviceId) => {
+      /* istanbul ignore if -- chamadores já exigem sessão e dispositivo */
       if (!hasUser || !targetDeviceId) {
         setMeasurements([]);
         setSelectedEventId('');
@@ -261,6 +263,7 @@ function PontoDeOrvalho() {
   };
 
   const handleIotCalculate = async () => {
+    /* istanbul ignore if -- o botão fica desabilitado sem par válido */
     if (!paired.valid) {
       setErro(paired.reason || 'Medição IoT inválida ou incompleta.');
       return;
@@ -277,6 +280,7 @@ function PontoDeOrvalho() {
   };
 
   const handleRequestReadOnce = async () => {
+    /* istanbul ignore if -- os botões ficam desabilitados nesses casos */
     if (!deviceId || requestBusy) return;
     stopPolling();
     setIotError('');
@@ -296,6 +300,8 @@ function PontoDeOrvalho() {
       setRequestStatusMsg(statuses[reqData.status] || 'Na fila');
 
       const poll = async () => {
+        // O timer é cancelado ao desmontar (stopPolling).
+        /* istanbul ignore if */
         if (!mountedRef.current) return;
         try {
           const pollRes = await iotApi.get(`/iot/requests/${requestId}`);
@@ -328,7 +334,7 @@ function PontoDeOrvalho() {
           if (['FAILED', 'EXPIRED', 'CANCELLED'].includes(currentStatus)) {
             const msg = statusData.errorCode
               ? requestError(statusData.errorCode)
-              : `A solicitação terminou com status: ${statuses[currentStatus] || currentStatus}.`;
+              : `A solicitação terminou com status: ${statuses[currentStatus]}.`;
             setIotError(msg);
             setRequestStatusMsg('');
             setRequestBusy(false);

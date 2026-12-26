@@ -143,21 +143,20 @@ function MatematicaFinanceira() {
 
 	const fillExample = (key) => {
 		const ex = examples[key];
-		if (!ex) return;
 		setTipo(key);
 		setInputs(ex.inputs);
-		speakText('Exemplo copiado. ' + (ex.formula || ''));
+		speakText('Exemplo copiado. ' + ex.formula);
 	};
 
 		const renderExplanation = (key) => {
 			const ex = examples[key];
 			if (!ex) return null;
-			const pairs = Object.entries(ex.inputs || {}).map(([k,v]) => `${k}=${v}`);
+			const pairs = Object.entries(ex.inputs).map(([k,v]) => `${k}=${v}`);
 			return (
 				<ExplanationCard
 					formula={ex.formula}
 					examplePairs={pairs}
-					exampleText={pairs.join(', ') + (ex.result ? ` → ${ex.result}` : '')}
+					exampleText={`${pairs.join(', ')} → ${ex.result}`}
 					onCopyExample={() => fillExample(key)}
 				/>
 			);
