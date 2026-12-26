@@ -1,6 +1,7 @@
 name: Monitoramento de disponibilidade
 
 # Substitui os testes web do Application Insights: o GitHub avisa por e-mail quando falhar.
+# Usa /health, que não toca no banco, para não manter o Atlas gratuito ativo artificialmente.
 on:
   schedule:
     - cron: '17 */2 * * *'
@@ -22,7 +23,7 @@ jobs:
             [ "$codigo" = "$4" ] || falhou=1
           }
           checar Web GET https://ceos-puce.vercel.app/ 200
-          checar LoginAPI GET https://ceos-puce.vercel.app/api/login/ready 200
+          checar LoginAPI GET https://ceos-puce.vercel.app/api/login/health 200
           checar MathAPI GET https://ceos-mathapi.vercel.app/ 200
           checar IoT POST https://ceos-iot.vercel.app/api/iot/measurements 401
           exit $falhou
