@@ -1,0 +1,29 @@
+name: Monitoramento de disponibilidade
+
+# Substitui os testes web do Application Insights: o GitHub avisa por e-mail quando falhar.
+# Usa /health, que não toca no banco, para não manter o Atlas gratuito ativo artificialmente.
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  disponibilidade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Conferir Web, LoginAPI, MathAPI e IoT
+        run: |
+          falhou=0
+          checar() {
+            codigo=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 --retry 2 --retry-delay 10 -X "$2" -H 'Content-Type: application/json' ${5:+-d "$5"} "$3")
+            echo "$1: $codigo (esperado $4)"
+            [ "$codigo" = "$4" ] || falhou=1
+          }
+          checar Web GET https://ceos-puce.vercel.app/ 200
+          checar LoginAPI GET https://ceos-puce.vercel.app/api/login/health 200
+          checar MathAPI GET https://ceos-mathapi.vercel.app/ 200
+          checar IoT POST https://ceos-iot.vercel.app/api/iot/measurements 401 '{}'
+          exit $falhou
