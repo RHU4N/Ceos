@@ -19,6 +19,6 @@
 | Persistência após redeploy | dados no Atlas; redeploys feitos durante os testes | ok para o banco |
 | Responsividade e identidade visual | código da interface não mudou | não retestado |
 
-Automatizados: LoginAPI 231/231, mensageria 59/59, Web 300/300. App: Jest 93/93 (duas falhas
-intermitentes na primeira execução); a suíte node:test tem 1 falha preexistente de paridade de
-`historyLabel.js` entre as branches `main` da Web e do App.
+Automatizados: LoginAPI 231/231, mensageria 59/59, Web 300/300, MathAPI 258/258; workflows dos cinco PRs verdes. App: Jest 93/93 (duas falhas
+intermitentes numa execução sob carga); a paridade de
+`historyLabel.js` entre Web e App foi corrigida nesta branch.
