@@ -1,6 +1,6 @@
 const { resolveApiConfig } = require('../config/resolveApiConfig');
 
-const deployed = { NODE_ENV: 'production', VERCEL: '1', REACT_APP_API_LOGIN_URL: '/api/login', REACT_APP_API_MATH_URL: 'https://mathapi-ceos.azurewebsites.net' };
+const deployed = { NODE_ENV: 'production', VERCEL: '1', REACT_APP_API_LOGIN_URL: '/api/login', REACT_APP_API_MATH_URL: 'https://ceos-mathapi.vercel.app' };
 
 test('development and tests retain local defaults', () => {
   expect(resolveApiConfig({ NODE_ENV: 'test' })).toEqual({ loginApiUrl: 'http://localhost:8081', mathApiUrl: 'http://localhost:8080' });
@@ -16,7 +16,7 @@ test('canonical Math variable takes precedence while retaining legacy compatibil
 test('Vercel uses HTTPS Math and the same-origin Login proxy', () => {
   expect(resolveApiConfig(deployed).loginApiUrl).toBe('/api/login');
   expect(() => resolveApiConfig({ ...deployed, REACT_APP_API_MATH_URL: 'http://localhost:8080' })).toThrow('REACT_APP_API_MATH_URL');
-  expect(() => resolveApiConfig({ ...deployed, REACT_APP_API_LOGIN_URL: 'https://loginapi-ceos.azurewebsites.net' })).toThrow('/api/login');
+  expect(() => resolveApiConfig({ ...deployed, REACT_APP_API_LOGIN_URL: 'https://ceos-loginapi.vercel.app' })).toThrow('/api/login');
 });
 test('explicit local Docker build destinations remain supported', () => {
   expect(resolveApiConfig({ NODE_ENV: 'production', REACT_APP_API_MATH_URL: 'http://localhost:8080', REACT_APP_API_LOGIN_URL: 'http://localhost:8081' }).loginApiUrl).toBe('http://localhost:8081');
