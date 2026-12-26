@@ -1,45 +1,35 @@
 # CEOS — handoff (26/12/2026)
 
-**Veredito: migração incompleta.** A infraestrutura nova funciona e as calculadoras voltaram em
-produção; login e tudo que depende de conta seguem fora do ar até a virada da LoginAPI.
+**Veredito: virada concluída em 26/12/2026.** Web, LoginAPI (banco `ceos_prod`), MathAPI e IoT
+rodam na Vercel; o APK 1.0.5 está publicado. A Azure ainda não foi removida.
 
-## Pronto
+## Feito
 
-- `ceos-mathapi`, `ceos-loginapi`, `ceos-iot` publicados; Blob privado com 12 imagens.
-- Web de produção apontando para a MathAPI nova.
-- Branch `feat/hospedagem-gratuita` com PR nos cinco repositórios.
-- Teste publicado 19/19 e dead-letter verificado (banco `ceos_dev`).
+- PRs integrados nos cinco repositórios; teste publicado 19/19 com banco `ceos_dev`, antes da troca.
+- Backup do `ceos_prod` feito antes da troca, com checksum, fora dos repositórios.
+- Chaves novas de JWT, de serviço e da função; todos precisam entrar de novo.
+- A assinatura `beca3b3d…` está desativada: configurações e imagens antigas não puderam ser lidas.
 
-## Depende do responsável pelo projeto
+## Pendências
 
-1. Login nos tenants Azure do CEOS:
-   `az login --tenant eabe64c5-68f5-4a76-8301-9577a679e449` e
-   `az login --tenant cf72e2bd-7a2b-4783-bdeb-39d57b07f76f`
-   (ou criar no Atlas um usuário para `ceos_prod` e informar a URI num `.env` local).
-2. Revisar no Atlas a lista de acesso: a Vercel não tem IP fixo, então a proteção é a credencial
-   forte e de privilégio mínimo.
-3. Reenviar o firmware ao projeto Wokwi público depois da virada.
-4. Autorizar a integração dos PRs.
+1. Trocar a credencial do Atlas usada em produção (é a mesma do desenvolvimento) por uma exclusiva
+   do `ceos_prod`, com leitura e escrita só nele.
+2. Reenviar o firmware ao Wokwi/placa e parear o dispositivo se necessário.
+3. Testar login, cadastro e histórico no APK em um aparelho.
 
-## Azure a desativar depois da virada (nada foi alterado)
+## Azure (projeto agora é portfólio, só com hospedagem gratuita)
 
-Assinatura `beca3b3d…`, grupo `rg-ceos-a02`:
-- reversível: parar `loginapi-ceos` e `mathapi-ceos`; desativar testes web e alertas;
-- continua cobrando parado: plano `asp-ceos-a02` (B1) — excluir ou mudar para F1;
-  testes web/alertas; Application Insights e Log Analytics (ingestão); `saceos02` (armazenamento);
-- grupo `rg-pi-iot` (legado): há um action group usado por um alerta do CEOS; revisar antes.
-
-Assinatura `5d7cede1…`, grupo `rg-ceos-iot-v0kc1f`: desativar a Function `func-ceos-iot-v0kc1f`
-(tem temporizador a cada 15 s) depois de esvaziar as filas; storage associado continua cobrando.
-
-Nunca excluir banco, storage ou resource group sem confirmação específica. Não mexer na
-assinatura SENAI nem no projeto Vercel `ceos-b`.
+- `func-ceos-iot-v0kc1f`: parada em 26/12/2026 e chave do storage trocada. Para remover, excluir o
+  grupo `rg-ceos-iot-v0kc1f` depois de confirmação específica.
+- `rg-ceos-a02` e `rg-pi-iot`: assinatura desativada, somente leitura.
+- Render: o serviço antigo da LoginAPI está suspenso (reversível).
 
 ## Riscos
 
-- O login Azure de parte das assinaturas depende de contas institucionais (curso concluído).
-- O APK antigo aponta para a Azure e para de funcionar; é preciso instalar o 1.0.5.
+- Sem uso por muito tempo, o Atlas M0 pode pausar o cluster; retome pelo painel antes de apresentar.
 - Uma cota estourada no Hobby pausa todos os projetos da conta.
+- O monitoramento agendado do GitHub é desligado após 60 dias sem atividade no repositório.
+- Não há equivalente aos alertas de erro 5xx do Application Insights; os logs do Hobby duram pouco.
 
 ## Como continuar
 
