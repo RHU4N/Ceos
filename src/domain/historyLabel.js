@@ -31,15 +31,15 @@ const SUBTIPOS = {
   'entalpia-formacao': 'Entalpia de formação', 'classificar-processo': 'Classificar processo',
 };
 
-const chave = (texto) => String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toLowerCase();
+const chave = (texto) => String(texto).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toLowerCase();
 
 function humanizar(texto) {
-  const palavras = String(texto || '').replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase();
+  const palavras = String(texto).replace(/[-_]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim().toLowerCase();
   return palavras ? palavras.charAt(0).toUpperCase() + palavras.slice(1) : '';
 }
 
 const calculadora = (texto) => CALCULADORAS[chave(texto)] || humanizar(texto);
-const subtipo = (texto) => SUBTIPOS[chave(texto)] || SUBTIPOS[String(texto || '').trim().toLowerCase()] || humanizar(texto);
+const subtipo = (texto) => SUBTIPOS[chave(texto)] || SUBTIPOS[String(texto).trim().toLowerCase()] || humanizar(texto);
 
 export function historyTitle(tipo) {
   const texto = String(tipo || '').trim();

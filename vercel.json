@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/login/:path*",
-      "destination": "https://loginapi-ceos.azurewebsites.net/:path*"
+      "destination": "https://ceos-loginapi.vercel.app/:path*"
     }
   ]
 }
