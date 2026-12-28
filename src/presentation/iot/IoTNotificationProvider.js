@@ -9,17 +9,24 @@ export const resultLink = (n) =>
 export function IoTNotificationProvider({ children }) {
   const { user } = useAuth();
   const userId = user?.id || user?._id;
-  return (
-    <NotificationSession key={userId || "guest"} userId={userId}>
-      {children}
-    </NotificationSession>
-  );
+  // Sem key por usuário: o provedor envolve o app inteiro, e remontar apagaria o que foi digitado
+  // quando a sessão termina de ser restaurada.
+  return <NotificationSession userId={userId}>{children}</NotificationSession>;
 }
 function NotificationSession({ children, userId }) {
   const [items, setItems] = useState([]);
   const [count, setCount] = useState(0);
   const [toast, setToast] = useState(null);
   const [error, setError] = useState("");
+  const [owner, setOwner] = useState(userId);
+  if (owner !== userId) {
+    // Troca de conta: descarta as notificações da anterior antes de exibir qualquer coisa.
+    setOwner(userId);
+    setItems([]);
+    setCount(0);
+    setToast(null);
+    setError("");
+  }
   useEffect(() => {
     if (!userId) return;
     let active = true,

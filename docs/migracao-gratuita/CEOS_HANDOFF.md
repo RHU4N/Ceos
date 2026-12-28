@@ -19,8 +19,8 @@ rodam na Vercel; o APK 1.0.5 está publicado. A Azure ainda não foi removida.
 - Wokwi com o firmware novo: TLS, associação, botão e leitura sob demanda. Firmware salvo no projeto
   em 26/12/2026 e conferido na versão pública.
 - Contagens de usuários, dispositivos, medições e históricos iguais antes e depois.
-- Observado na Web com sessão aberta: digitar no instante em que a calculadora abre pode falhar;
-  causa não investigada.
+- Web com sessão aberta: o que era digitado logo ao abrir a tela sumia quando a sessão terminava de
+  ser restaurada (o provedor de notificações remontava a página). Corrigido em 28/12/2026.
 
 ## Pendências
 

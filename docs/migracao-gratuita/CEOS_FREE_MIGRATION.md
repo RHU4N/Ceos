@@ -35,7 +35,7 @@ os workflows de deploy Azure passaram a ser apenas manuais.
 Feito: código, deploy das três APIs/serviços, teste ponta a ponta com banco de desenvolvimento,
 MathAPI já usada pela Web em produção.
 
-Falta a virada da LoginAPI (ver o guia de implantação), que depende dos segredos de produção.
+A virada da LoginAPI foi concluída em 26/12/2026 (ver `CEOS_HANDOFF.md`).
 
 ## Vercel Functions × Render Free (26/12/2026)
 
